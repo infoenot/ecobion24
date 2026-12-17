@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тюнинг панорамных окон, балконов и лоджий в Москве — Termobox</title>
+<meta name="description" content="Утепление и шумоизоляция стоечно-ригельных систем: окна в пол, балконы, лоджии. Смета за 30 минут по фото, без выезда.">
+<link rel="canonical" href="https://termoboxpro.ru/">
+<meta name="theme-color" content="#0D0F11">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Termobox","url":"https://termoboxpro.ru/","telephone":"+79219503860","areaServed":{"@type":"City","name":"Москва"},"description":"Тюнинг панорамных окон, балконов и лоджий: утепление и шумоизоляция стоечно-ригельных систем."}</script>
+<style>
+@font-face{font-family:Osw;src:url(fonts/osw-cyrillic.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Osw;src:url(fonts/osw-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#0D0F11; --bg-2:#131619; --card:#171A1E; --line:rgba(255,255,255,.12); --line-2:rgba(255,255,255,.22);
+  --fg:#F2F0EB; --mu:#9AA0A6; --mint:#74D7C9; --mint-h:#8DE3D6; --star:#E8C35A; --bad:#FF8A7A;
+  --pad:24px; --max:1200px;
+  color-scheme:dark;
+}
+@media(min-width:900px){:root{--pad:48px}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3,p,summary,.cap,.small{text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:96px 0;position:relative}
+@media(min-width:900px){.sec{padding:140px 0}}
+.disp{font-family:Osw,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.005em;line-height:.9}
+.h2{font-family:Osw,Impact,sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(44px,6.4vw,88px);line-height:.95;letter-spacing:0}
+.sub{color:var(--mu);max-width:44ch;margin-top:20px;text-wrap:pretty}
+.cnt{font-family:Osw,sans-serif;font-weight:400;color:var(--mu);font-size:15px;letter-spacing:.04em;margin-bottom:22px;display:block}
+
+/* кнопка */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:58px;padding:0 26px 0 34px;border:0;border-radius:999px;background:var(--mint);color:#0D0F11;font-weight:600;font-size:17px;text-decoration:none;transition:background .15s,transform .15s;white-space:nowrap}
+.btn:hover{background:var(--mint-h)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.wide{width:100%;max-width:360px}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--fg)}
+
+/* шапка */
+.hdr{position:absolute;inset:0 0 auto 0;z-index:20}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Osw,sans-serif;font-weight:600;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.logo i{width:12px;height:22px;border:2px solid var(--fg);border-radius:2px}
+.htel{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.htel span{display:none}
+@media(min-width:700px){.htel span{display:inline}}
+.htel b{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line-2);display:grid;place-items:center}
+.htel svg{width:18px;height:18px}
+
+/* индикатор разделов */
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:25;display:grid;gap:12px}
+.dots a{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28);display:block;transition:background .2s,transform .2s}
+.dots a.on{background:var(--fg);transform:scale(1.25)}
+.dots a:hover{background:rgba(255,255,255,.6)}
+@media(max-width:899px){.dots{right:10px;gap:10px}.dots a{width:6px;height:6px}}
+
+/* первый экран */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-ph{position:absolute;inset:0}
+.hero-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;opacity:0;transition:opacity .45s ease}
+.hero-ph img.on{opacity:1}
+.hero-ph::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(13,15,17,.85) 0,rgba(13,15,17,.15) 26%,rgba(13,15,17,.1) 45%,rgba(13,15,17,.92) 78%,#0D0F11 100%)}
+@media(min-width:900px){.hero-ph{left:32%}.hero-ph::after{background:linear-gradient(90deg,#0D0F11 0,rgba(13,15,17,.55) 22%,rgba(13,15,17,0) 50%),linear-gradient(180deg,rgba(13,15,17,.55) 0,rgba(13,15,17,0) 24%,rgba(13,15,17,0) 70%,#0D0F11 100%)}}
+.hero-in{position:relative;z-index:2;width:100%;padding-top:104px;padding-bottom:56px}
+.hero h1{display:block}
+.hero h1 .big{display:block;font-size:clamp(88px,19vw,220px)}
+.hero h1 .small{display:block;margin-top:10px;font-family:Osw,sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(24px,3vw,38px);line-height:1.08;letter-spacing:.01em;max-width:16ch}
+.hero .sub{color:rgba(242,240,235,.78);margin-top:18px;max-width:36ch}
+.sels{display:grid;gap:12px;margin-top:30px;width:min(100%,300px)}
+.sel{position:relative}
+.sel>button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 16px 0 18px;border:1.5px solid rgba(242,240,235,.55);border-radius:10px;background:rgba(13,15,17,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:16px;font-weight:500;text-align:left}
+.sel>button:hover,.sel>button[aria-expanded=true]{border-color:var(--fg)}
+.sel>button small{display:block;font-size:12px;color:var(--mu);font-weight:400;line-height:1.1}
+.sel>button svg{width:16px;height:16px;flex:none;transition:transform .2s}
+.sel>button[aria-expanded=true] svg{transform:rotate(180deg)}
+.sel ul{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:10;background:#1B1F23;border:1px solid var(--line-2);border-radius:10px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.sel ul[hidden]{display:none}
+.sel li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:7px;cursor:pointer;font-size:15px}
+.sel li:hover,.sel li.act{background:rgba(255,255,255,.07)}
+.sel li[aria-selected=true]{color:var(--mint)}
+.sel li i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);flex:none}
+.from{margin-top:30px}
+.from small{display:block;color:rgba(242,240,235,.75);font-size:17px}
+.from b{display:block;font-family:Osw,sans-serif;font-weight:500;font-size:46px;line-height:1.05;letter-spacing:.005em}
+.meta{margin-top:26px;display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(242,240,235,.8)}
+.meta .ticks{display:flex;gap:3px}
+.meta .ticks{gap:4px}.meta .ticks i{width:3px;height:14px;border-radius:1px;background:var(--mint)}
+.fade{margin-top:12px;max-width:40ch;color:rgba(242,240,235,.72);font-size:15px;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent);max-height:5.2em;overflow:hidden}
+.hero .btn{margin-top:20px}
+@media(min-width:900px){
+  .hero h1 .big{font-size:clamp(120px,12.5vw,176px)}
+  .ctl{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:48px;align-items:end;margin-top:30px}
+  .sels{grid-column:1/-1;grid-template-columns:250px 250px;width:auto;margin-top:0}
+  .fm .from{margin-top:28px}
+  .fade{display:none}
+  .hero .btn{margin:0 0 4px;width:300px}
+}
+
+/* ЖК */
+.jk-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+@media(min-width:900px){.jk-top{flex-wrap:nowrap}}
+@media(max-width:899px){.jk-n{display:none}}
+.jk-top>div{max-width:760px}
+.jk-n{flex:none;font-family:Osw,sans-serif;font-weight:300;font-size:clamp(96px,14vw,180px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(242,240,235,.55)}
+.jk{margin-top:56px;display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+@media(min-width:640px){.jk{grid-template-columns:1fr 1fr;column-gap:40px}}
+@media(min-width:1000px){.jk{grid-template-columns:repeat(3,1fr)}}
+.jk li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-family:Osw,sans-serif;font-weight:500;text-transform:uppercase;font-size:22px;letter-spacing:.01em}
+.jk li span{font-family:Onest,sans-serif;text-transform:none;font-size:13px;font-weight:400;color:var(--mu);letter-spacing:0}
+.jk li.x{display:none}.jk.all li.x{display:flex}
+.jk-more{margin-top:32px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.jk-more p{color:var(--mu);font-size:15px;max-width:36ch}
+
+/* видео */
+.vids{margin-top:56px;display:grid;grid-auto-flow:column;grid-auto-columns:min(66%,260px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.vids::-webkit-scrollbar{display:none}
+@media(min-width:1000px){.vids{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}}
+.vid{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:0;padding:0;background:var(--card);scroll-snap-align:start;text-align:left;color:var(--fg)}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.vid:hover img{transform:scale(1.03)}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,15,17,0) 45%,rgba(13,15,17,.9))}
+.vid .play{position:absolute;left:18px;top:18px;z-index:1;width:46px;height:46px;border-radius:50%;background:rgba(242,240,235,.92);display:grid;place-items:center}
+.vid .play::before{content:"";margin-left:3px;border-left:12px solid #0D0F11;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.vid .cap{position:absolute;left:18px;right:18px;bottom:18px;z-index:1}
+.vid .cap b{display:block;font-family:Osw,sans-serif;font-weight:500;text-transform:uppercase;font-size:22px;line-height:1.05}
+.vid .cap span{display:block;margin-top:6px;font-size:13px;color:rgba(242,240,235,.7)}
+
+/* заявка */
+.lead-g{display:grid;gap:48px}
+@media(min-width:960px){.lead-g{grid-template-columns:1fr 1fr;gap:96px;align-items:start}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 26px}
+@media(min-width:600px){.panel{padding:44px 40px}}
+.field{display:block;margin-top:14px}
+.field:first-child{margin-top:0}
+.field input,.q input[type=text]{width:100%;height:58px;border:1.5px solid var(--line-2);border-radius:10px;background:transparent;padding:0 18px;font-size:17px;color:var(--fg)}
+.field input::placeholder,.q input::placeholder{color:rgba(242,240,235,.42)}
+.field input:focus,.q input[type=text]:focus{outline:none;border-color:var(--mint)}
+.field input.bad{border-color:var(--bad)}
+.err{min-height:20px;margin-top:10px;font-size:14px;color:var(--bad)}
+.panel .btn{width:100%;margin-top:6px}
+.agree{margin-top:14px;font-size:13px;color:var(--mu)}
+.alt{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px;color:var(--mu)}
+.chip{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line-2);text-decoration:none;color:var(--fg);font-size:15px}
+.chip:hover{box-shadow:inset 0 0 0 1.5px var(--fg)}
+.ok{display:flex;align-items:center;gap:10px;color:var(--mint);font-size:15px}
+.ok::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.step2 h3,.done h3{margin-top:14px;font-family:Osw,sans-serif;font-weight:500;text-transform:uppercase;font-size:30px;line-height:1.05}
+.q{margin-top:24px}
+.q>p{font-size:14px;color:var(--mu);margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line-2);font-size:15px;cursor:pointer;user-select:none}
+.opt input:checked+span{background:var(--fg);color:#0D0F11;box-shadow:none}
+.opt input:focus-visible+span{outline:2px solid var(--mint);outline-offset:2px}
+.drop{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1.5px dashed var(--line-2);border-radius:12px;cursor:pointer}
+.drop:hover{border-color:var(--fg)}
+.drop small{display:block;color:var(--mu);font-size:13px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.s2-actions{display:flex;gap:16px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.s2-actions .btn{width:auto;flex:1;min-width:200px;margin:0}
+.skip{background:none;border:0;color:var(--mu);text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.steps2{margin-top:40px;display:grid;gap:0;border-top:1px solid var(--line)}
+.steps2 li{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps2 em{font-style:normal;font-family:Osw,sans-serif;font-size:22px;color:var(--mint)}
+.steps2 b{display:block;font-weight:500}
+.steps2 span{display:block;color:var(--mu);font-size:15px;margin-top:2px}
+
+/* вопросы */
+.faq{margin-top:56px;border-top:1px solid var(--line);max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:19px;font-weight:500;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line-2);position:relative}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:13px;right:13px;top:50%;height:1.5px;margin-top:-.75px;background:var(--fg);transition:transform .2s}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq .a{padding:0 56px 26px 0;color:var(--mu);max-width:64ch}
+
+/* контакты */
+.ftr{border-top:1px solid var(--line);padding:72px 0 calc(120px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.ftr{padding-bottom:72px}}
+.ftr-g{display:grid;gap:28px}
+@media(min-width:900px){.ftr-g{grid-template-columns:1.3fr 1fr;align-items:end}}
+.ftr .t{display:block;font-family:Osw,sans-serif;font-weight:500;font-size:clamp(40px,6vw,72px);line-height:1;text-decoration:none;letter-spacing:.01em}
+.ftr p{color:var(--mu);margin-top:12px}
+.ftr .row{display:flex;flex-wrap:wrap;gap:10px}
+.ftr .bot{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:28px;margin-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mu)}
+
+/* закреплённая кнопка */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 20px calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;transform:translateY(140%);transition:transform .3s ease}
+.sticky.show{transform:none}
+.sticky .btn{pointer-events:auto;width:100%;max-width:420px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media(min-width:900px){.sticky{display:none}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arr" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="chev" viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Termobox — наверх"><i></i>Termobox</a>
+    <a class="htel" href="tel:+79219503860" aria-label="Позвонить: +7 921 950-38-60"><span>+7 921 950‑38‑60</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></b></a>
+  </div>
+</header>
+
+<nav class="dots" aria-label="Разделы страницы">
+  <a href="#top" data-s="top" aria-label="Начало"></a>
+  <a href="#jk" data-s="jk" aria-label="ЖК"></a>
+  <a href="#video" data-s="video" aria-label="Видео"></a>
+  <a href="#smeta" data-s="smeta" aria-label="Смета"></a>
+  <a href="#faq" data-s="faq" aria-label="Вопросы"></a>
+</nav>
+
+<main>
+<!-- 1. первый экран -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="hero-ph" role="img" aria-label="Окна в пол: стойки в коробах выбранного цвета">
+    <img src="img/color/c_graphite.webp" width="900" height="600" alt="" data-c="graphite" class="on" fetchpriority="high">
+    <img src="img/color/c_black.webp" width="900" height="600" alt="" data-c="black" loading="lazy">
+    <img src="img/color/c_white.webp" width="900" height="600" alt="" data-c="white" loading="lazy">
+    <img src="img/color/c_light.webp" width="900" height="600" alt="" data-c="light" loading="lazy">
+    <img src="img/color/c_oak.webp" width="900" height="600" alt="" data-c="oak" loading="lazy">
+    <img src="img/color/c_bronze.webp" width="900" height="600" alt="" data-c="bronze" loading="lazy">
+  </div>
+  <div class="wrap hero-in">
+    <h1 id="h1"><span class="disp big">Тюнинг</span><span class="small">панорамных окон, балконов и&nbsp;лоджий</span></h1>
+    <p class="sub">Утепляем и&nbsp;шумоизолируем стоечно‑ригельные системы. Остекление не&nbsp;меняем, профиль не&nbsp;сверлим.</p>
+
+    <div class="ctl">
+    <div class="sels">
+      <div class="sel" data-sel="color">
+        <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="ls-color"><span><small>Цвет короба</small><span class="js-v">Графит</span></span><svg aria-hidden="true"><use href="#chev"/></svg></button>
+        <ul role="listbox" id="ls-color" tabindex="-1" hidden aria-label="Цвет короба">
+          <li role="option" data-v="graphite" data-n="Графит" aria-selected="true"><i style="--c:#4A4D52"></i>Графит</li>
+          <li role="option" data-v="black" data-n="Чёрный" aria-selected="false"><i style="--c:#202022"></i>Чёрный</li>
+          <li role="option" data-v="white" data-n="Белый" aria-selected="false"><i style="--c:#F1F0EC"></i>Белый</li>
+          <li role="option" data-v="light" data-n="Светло‑серый" aria-selected="false"><i style="--c:#C4C5C3"></i>Светло‑серый</li>
+          <li role="option" data-v="oak" data-n="Дуб" aria-selected="false"><i style="--c:#C8925A"></i>Дуб</li>
+          <li role="option" data-v="bronze" data-n="Бронза" aria-selected="false"><i style="--c:#786048"></i>Бронза</li>
+        </ul>
+      </div>
+      <div class="sel" data-sel="win">
+        <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="ls-win"><span><small>Объект</small><span class="js-v">2 окна в&nbsp;пол</span></span><svg aria-hidden="true"><use href="#chev"/></svg></button>
+        <ul role="listbox" id="ls-win" tabindex="-1" hidden aria-label="Объект">
+          <li role="option" data-v="1" data-n="1 окно в&nbsp;пол" aria-selected="false">1 окно в&nbsp;пол</li>
+          <li role="option" data-v="2" data-n="2 окна в&nbsp;пол" aria-selected="true">2 окна в&nbsp;пол</li>
+          <li role="option" data-v="3" data-n="3 окна в&nbsp;пол" aria-selected="false">3 окна в&nbsp;пол</li>
+          <li role="option" data-v="4" data-n="4 окна в&nbsp;пол" aria-selected="false">4 окна в&nbsp;пол</li>
+          <li role="option" data-v="5+" data-n="5 окон и&nbsp;больше" aria-selected="false">5 окон и&nbsp;больше</li>
+          <li role="option" data-v="Балкон/лоджия" data-n="Балкон или лоджия" aria-selected="false">Балкон или лоджия</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fm"><div class="from"><small>смета без выезда</small><b>за&nbsp;30&nbsp;минут</b></div>
+    <div class="meta"><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>работаем в&nbsp;<span class="js-jkn">28</span>&nbsp;ЖК Москвы</span></div></div>
+    <p class="fade">Пришлите фото окна целиком и&nbsp;стойки вблизи. По&nbsp;ним считаем ориентировочную смету: короба на&nbsp;стойки и&nbsp;ригели, шумоизоляция, второе стекло в&nbsp;глухие поля.</p>
+    <a class="btn wide" href="#smeta" id="heroCta">Получить смету <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ЖК -->
+<section class="sec" id="jk" aria-labelledby="jk-h">
+  <div class="wrap">
+    <div class="jk-top">
+      <div>
+        <h2 class="h2" id="jk-h">Работаем во&nbsp;всех элитных ЖК</h2>
+        <p class="sub">Знаем устройство окон в&nbsp;этих домах: размеры стоек, ригелей и&nbsp;глухих полей. Поэтому смету считаем по&nbsp;фото.</p>
+      </div>
+      <span class="jk-n js-jkn" aria-hidden="true">28</span>
+    </div>
+    <ul class="jk" id="jk-list"></ul>
+    <div class="jk-more">
+      <button class="btn ghost show-all" type="button">Все ЖК</button>
+      <p>Вашего ЖК нет в&nbsp;списке&nbsp;— пришлите фото, посчитаем так&nbsp;же.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. видео -->
+<section class="sec" id="video" aria-labelledby="vid-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2" id="vid-h">Результат</h2>
+    <p class="sub">Короткие видео с&nbsp;объектов: как выглядит окно до&nbsp;и&nbsp;после.</p>
+    <div class="vids">
+      <button class="vid" type="button" aria-label="Видео: окно после монтажа"><img src="img/okno-zakat-960.webp" width="960" height="1440" alt="" loading="lazy"><span class="play"></span><span class="cap"><b>Окно в&nbsp;пол</b><span>Короба на&nbsp;стойках, вид после монтажа</span></span></button>
+      <button class="vid" type="button" aria-label="Видео: монтаж короба"><img src="img/montazh-koroba-506.webp" width="506" height="900" alt="" loading="lazy"><span class="play"></span><span class="cap"><b>Монтаж</b><span>Короб клеим на&nbsp;стойку без сверления</span></span></button>
+      <button class="vid" type="button" aria-label="Видео: шумоизоляция"><img src="img/butil-lenta-506.webp" width="506" height="900" alt="" loading="lazy"><span class="play"></span><span class="cap"><b>Шумоизоляция</b><span>Что внутри короба</span></span></button>
+      <button class="vid" type="button" aria-label="Видео: лоджия после"><img src="img/posle-506.webp" width="506" height="900" alt="" loading="lazy"><span class="play"></span><span class="cap"><b>Лоджия</b><span>Готовый результат</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. смета, двухшаговая форма -->
+<section class="sec" id="smeta" aria-labelledby="smeta-h" style="background:var(--bg-2)">
+  <div class="wrap lead-g">
+    <div>
+      <h2 class="h2" id="smeta-h">Смета за&nbsp;30&nbsp;минут</h2>
+      <p class="sub">Без выезда на&nbsp;объект. Ежедневно с&nbsp;9:00 до&nbsp;21:00. Замер и&nbsp;точный расчёт&nbsp;— бесплатно.</p>
+      <ol class="steps2">
+        <li><em>01</em><div><b>Имя и&nbsp;телефон</b><span>Контакт для сметы</span></div></li>
+        <li><em>02</em><div><b>ЖК, окна, фото</b><span>Чем точнее, тем точнее цена</span></div></li>
+        <li><em>03</em><div><b>Смета в&nbsp;мессенджер</b><span>В&nbsp;течение 30&nbsp;минут</span></div></li>
+      </ol>
+    </div>
+    <div class="panel" id="card">
+      <div class="step1">
+        <form class="js-step1" novalidate>
+          <label class="field"><span class="vh">Имя</span><input type="text" name="name" autocomplete="name" placeholder="Имя" required></label>
+          <label class="field"><span class="vh">Телефон</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="Телефон" required></label>
+          <p class="err" aria-live="polite"></p>
+          <button class="btn" type="submit">Отправить <svg aria-hidden="true"><use href="#arr"/></svg></button>
+          <p class="agree">Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="#">политикой обработки данных</a>.</p>
+        </form>
+        <div class="alt">Или пришлите фото:
+          <a class="chip" href="#" data-todo="MAX">MAX</a>
+          <a class="chip" href="https://t.me/+79219503860" target="_blank" rel="noopener">Telegram</a>
+          <a class="chip" href="https://wa.me/79219503860" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <form class="step2" hidden novalidate>
+        <input type="hidden" name="color" value="Графит">
+        <p class="ok">Контакт получили</p>
+        <h3>Ещё 4&nbsp;вопроса&nbsp;— и&nbsp;смета будет точнее</h3>
+        <div class="q"><p>Сколько окон</p><div class="opts">
+          <label class="opt"><input type="radio" name="windows" value="1"><span>1</span></label>
+          <label class="opt"><input type="radio" name="windows" value="2"><span>2</span></label>
+          <label class="opt"><input type="radio" name="windows" value="3"><span>3</span></label>
+          <label class="opt"><input type="radio" name="windows" value="4"><span>4</span></label>
+          <label class="opt"><input type="radio" name="windows" value="5+"><span>5+</span></label>
+          <label class="opt"><input type="radio" name="windows" value="Балкон/лоджия"><span>Балкон, лоджия</span></label>
+        </div></div>
+        <div class="q"><p>Какой ЖК</p><input type="text" name="jk" placeholder="Например, Хайд"></div>
+        <div class="q"><p>Что беспокоит</p><div class="opts">
+          <label class="opt"><input type="checkbox" name="issue" value="Холод"><span>Холод</span></label>
+          <label class="opt"><input type="checkbox" name="issue" value="Шум"><span>Шум</span></label>
+          <label class="opt"><input type="checkbox" name="issue" value="Конденсат"><span>Конденсат</span></label>
+          <label class="opt"><input type="checkbox" name="issue" value="Вид профиля"><span>Вид профиля</span></label>
+        </div></div>
+        <div class="q"><p>Фото окон</p>
+          <label class="drop"><input type="file" name="photos" accept="image/*" multiple class="vh">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg>
+            <span>Прикрепить фото<small>До&nbsp;5 фото: окно целиком и&nbsp;стойка вблизи</small></span></label>
+          <div class="thumbs"></div>
+        </div>
+        <div class="s2-actions">
+          <button class="btn" type="submit">Отправить <svg aria-hidden="true"><use href="#arr"/></svg></button>
+          <button class="skip" type="button">Пропустить</button>
+        </div>
+      </form>
+      <div class="done" hidden>
+        <p class="ok">Готово</p>
+        <h3>Смету пришлём в&nbsp;мессенджер в&nbsp;течение 30&nbsp;минут</h3>
+        <p class="agree" style="font-size:15px">Если удобнее&nbsp;— позвоните: <a href="tel:+79219503860">+7 921 950‑38‑60</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. вопросы -->
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 class="h2" id="faq-h">Вопросы</h2>
+    <div class="faq">
+      <details><summary>Как посчитать смету без выезда?<i></i></summary><div class="a"><p>Нужны фото окна целиком и&nbsp;стойки вблизи, название ЖК и&nbsp;примерные размеры. По&nbsp;ним считаем ориентировочную смету за&nbsp;30&nbsp;минут. Точную цену фиксируем после замера&nbsp;— он бесплатный.</p></div></details>
+      <details><summary>Что именно вы делаете с&nbsp;окном?<i></i></summary><div class="a"><p>Закрываем холодные стойки и&nbsp;ригели утеплёнными коробами из&nbsp;ПВХ‑сэндвича 10&nbsp;мм. Внутрь&nbsp;— шумоизоляция. Для тишины с&nbsp;улицы вклеиваем изнутри второе стекло или стеклопакет в&nbsp;глухие поля.</p></div></details>
+      <details><summary>Меняется ли вид из&nbsp;окна?<i></i></summary><div class="a"><p>Стекло и&nbsp;рамы остаются на&nbsp;месте, створки открываются как раньше. Проём уменьшается максимум на&nbsp;10&nbsp;мм.</p></div></details>
+      <details><summary>Нужно ли согласование с&nbsp;управляющей компанией?<i></i></summary><div class="a"><p>Работаем изнутри квартиры, фасад не&nbsp;трогаем и&nbsp;профиль не&nbsp;сверлим. Правила ЖК соблюдаем: время работ, пропуска, вывоз мусора.</p></div></details>
+      <details><summary>Сколько длится монтаж?<i></i></summary><div class="a"><p>1–3&nbsp;дня на&nbsp;квартиру. Короба делаем заранее по&nbsp;замеру, на&nbsp;объекте только клеим&nbsp;— без перфоратора и&nbsp;пыли.</p></div></details>
+      <details><summary>Можно сделать в&nbsp;цвет интерьера?<i></i></summary><div class="a"><p>Да: белый, 800+ цветов RAL или 200+ плёнок под дерево. Образцы привозим на&nbsp;замер.</p></div></details>
+      <details><summary>Работаете с&nbsp;коммерческими помещениями?<i></i></summary><div class="a"><p>Да: салоны, клиники, рестораны, офисы. Договор с&nbsp;юрлицом, оплата по&nbsp;счёту. Монтируем по&nbsp;секциям, чтобы помещение продолжало работать.</p></div></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- контакты -->
+<footer class="ftr" aria-label="Контакты">
+  <div class="wrap ftr-g">
+    <div>
+      <a class="t" href="tel:+79219503860">+7 921 950‑38‑60</a>
+      <p>Ежедневно с&nbsp;9:00 до&nbsp;21:00. Москва и&nbsp;область.</p>
+    </div>
+    <div class="row">
+      <a class="chip" href="#" data-todo="MAX">MAX</a>
+      <a class="chip" href="https://t.me/+79219503860" target="_blank" rel="noopener">Telegram</a>
+      <a class="chip" href="https://wa.me/79219503860" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="bot"><span>© 2026 Termobox</span><a href="#">Политика обработки данных</a></div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#smeta">Получить смету <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const col=$('input[name=color]');
+// селекты
+const closeAll=except=>$$('.sel').forEach(s=>{if(s!==except){$('button',s).setAttribute('aria-expanded','false');$('ul',s).hidden=true}});
+$$('.sel').forEach(s=>{
+  const b=$('button',s), ul=$('ul',s), opts=$$('li',ul);
+  let ai=opts.findIndex(o=>o.getAttribute('aria-selected')==='true');
+  const open=()=>{closeAll(s);b.setAttribute('aria-expanded','true');ul.hidden=false;mark(ai);ul.focus()};
+  const close=()=>{b.setAttribute('aria-expanded','false');ul.hidden=true};
+  const mark=i=>{opts.forEach((o,j)=>o.classList.toggle('act',j===i));ai=i};
+  const pick=o=>{opts.forEach(x=>x.setAttribute('aria-selected',x===o));$('.js-v',b).innerHTML=o.dataset.n;close();b.focus();apply(s.dataset.sel,o)};
+  b.addEventListener('click',()=>ul.hidden?open():close());
+  opts.forEach((o,i)=>{o.addEventListener('click',()=>pick(o));o.addEventListener('mousemove',()=>mark(i))});
+  ul.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){e.preventDefault();mark(Math.min(opts.length-1,ai+1))}
+    else if(e.key==='ArrowUp'){e.preventDefault();mark(Math.max(0,ai-1))}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(opts[ai])}
+    else if(e.key==='Escape'||e.key==='Tab'){close();if(e.key==='Escape')b.focus()}
+  });
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.sel'))closeAll()});
+const apply=(k,o)=>{
+  if(k==='color'){$$('.hero-ph img').forEach(i=>{const on=i.dataset.c===o.dataset.v;i.classList.toggle('on',on);if(on)i.loading='eager'});col.value=o.textContent.trim()}
+  if(k==='win'){const r=$(`.step2 input[name=windows][value="${o.dataset.v}"]`);if(r)r.checked=true}
+};
+$('.step2 input[name=windows][value="2"]').checked=true;
+setTimeout(()=>$$('.hero-ph img').forEach(i=>i.loading='eager'),1500);
+// индикатор разделов
+const dots=$$('.dots a');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)dots.forEach(d=>d.classList.toggle('on',d.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+dots.forEach(d=>io.observe(document.getElementById(d.dataset.s)));
+// закреплённая кнопка
+const st=$('#sticky'); let aOut=false,fIn=false; const upd=()=>st.classList.toggle('show',aOut&&!fIn);
+new IntersectionObserver(([e])=>{aOut=!e.isIntersecting&&e.boundingClientRect.top<0;upd()}).observe($('#heroCta'));
+new IntersectionObserver(([e])=>{fIn=e.isIntersecting;upd()},{threshold:.1}).observe($('#smeta'));
+// ЖК
+const JK=["Хайд","Симфония 34","Триколор","Шагал","Хедлайнер","Победа","Прайд","Репаблик","Царская площадь","Достояние","I‑LOVE","Вэри","Emotion","Аквамарин","Планерный квартал","Легенда Цветного","На Мосфильмовской","Доминион","Level Мичуринский","Скай Гарден","Рихард","WOW","Символ","Город на реке Тушино","Режиссёр","Серебряный берег","Афи Тауэр","Форст"];
+const AD={"Симфония 34":"2‑я Хуторская","Триколор":"пр. Мира","Шагал":"наб. Марка Шагала","Хедлайнер":"Шмитовский пр.","Победа":"Поклонная","Прайд":"ул. Полковая","Репаблик":"Пресненский вал","Царская площадь":"Ленинградский пр.","Emotion":"2‑й Силикатный пр.","Аквамарин":"Озерковская наб.","Доминион":"Ломоносовский пр.","Level Мичуринский":"Озёрная","Рихард":"ул. Зорге","Афи Тауэр":"Ботанический сад","Форст":"Автозаводская"};
+const LIM=12, jl=$('#jk-list'), sa=$('.show-all');
+jl.innerHTML=JK.map((n,i)=>`<li${i>=LIM?' class="x"':''}>${n}<span>${AD[n]||""}</span></li>`).join('');
+$$('.js-jkn').forEach(e=>e.textContent=JK.length);
+sa.textContent=`Все ${JK.length} ЖК`;
+sa.addEventListener('click',()=>{jl.classList.add('all');sa.remove()});
+// видео
+$$('.vid').forEach(v=>v.addEventListener('click',()=>alert('Здесь будет видео с объекта')));
+// телефон: маска
+const mask=el=>el.addEventListener('input',()=>{let d=el.value.replace(/\D/g,'');if(d[0]==='8')d='7'+d.slice(1);if(d&&d[0]!=='7')d='7'+d;d=d.slice(0,11);
+  const p=[d.slice(1,4),d.slice(4,7),d.slice(7,9),d.slice(9,11)];el.value=d?'+7'+(p[0]?' '+p[0]:'')+(p[1]?' '+p[1]:'')+(p[2]?'-'+p[2]:'')+(p[3]?'-'+p[3]:''):''});
+$$('input[type=tel]').forEach(mask);
+const ENDPOINT=''; // сюда — обработчик заявок
+const send=async data=>{if(!ENDPOINT)return;try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:data})}catch(e){}};
+const card=$('#card'), s1=$('.step1',card), s2=$('.step2',card), done=$('.done',card);
+let leadId='';
+$('.js-step1').addEventListener('submit',async e=>{
+  e.preventDefault(); const f=e.target;
+  const n=f.name, t=f.phone, er=$('.err',f), ok1=n.value.trim().length>1, ok2=t.value.replace(/\D/g,'').length===11;
+  n.classList.toggle('bad',!ok1); t.classList.toggle('bad',!ok2);
+  if(!ok1){er.textContent='Введите имя';n.focus();return}
+  if(!ok2){er.textContent='Введите телефон: 11 цифр, начиная с +7';t.focus();return}
+  er.textContent='';
+  const b=$('button',f); b.disabled=true;
+  leadId=Date.now().toString(36);
+  const fd=new FormData(); fd.append('step','1'); fd.append('id',leadId); fd.append('name',n.value.trim()); fd.append('phone',t.value); fd.append('color',col.value);
+  await send(fd);
+  s1.hidden=true; s2.hidden=false; $('input[name=jk]',s2).focus({preventScroll:true}); b.disabled=false;
+});
+const thumbs=$('.thumbs',s2), file=$('input[type=file]',s2);
+file.addEventListener('change',()=>{thumbs.innerHTML='';[...file.files].slice(0,5).forEach(f=>{const i=new Image();i.src=URL.createObjectURL(f);i.alt='';thumbs.append(i)})});
+const finish=()=>{s2.hidden=true;done.hidden=false};
+s2.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(s2);fd.append('step','2');fd.append('id',leadId);
+  const b=$('.btn',s2);b.disabled=true;await send(fd);finish()});
+$('.skip',s2).addEventListener('click',finish);
+$$('[data-todo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();alert('Ссылка на MAX будет добавлена')}));
+})();
+</script>
+</body>
+</html>
