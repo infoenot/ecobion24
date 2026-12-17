@@ -9,9 +9,6 @@
 <meta name="theme-color" content="#0D0F11">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Termobox","url":"https://termoboxpro.ru/","telephone":"+79219503860","areaServed":{"@type":"City","name":"Москва"},"description":"Тюнинг панорамных окон, балконов и лоджий: утепление и шумоизоляция стоечно-ригельных систем."}</script>
 <style>
-@font-face{font-family:Osw;src:url(fonts/osw-cyrillic.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Osw;src:url(fonts/osw-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215}
-@font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
   --bg:#0D0F11; --bg-2:#131619; --card:#171A1E; --line:rgba(255,255,255,.12); --line-2:rgba(255,255,255,.22);
   --fg:#F2F0EB; --mu:#9AA0A6; --mint:#74D7C9; --mint-h:#8DE3D6; --star:#E8C35A; --bad:#FF8A7A;
@@ -200,6 +197,48 @@ body.lock{overflow:hidden}
 .btn.ghost2{background:rgba(20,22,25,.92);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line-2),0 10px 30px rgba(0,0,0,.45)}
 @media(min-width:900px){.ftr{padding-bottom:120px}}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== v5.1: типографика и первый экран ===== */
+@font-face{font-family:IT;src:url(fonts/it-cyr.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:IT;src:url(fonts/it-lat.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215}
+:root{--bg:#0A0B0D;--fg:#F3F1EC;--mu:rgba(243,241,236,.62);--line:rgba(243,241,236,.12);--line-2:rgba(243,241,236,.24);--acc:#F3F1EC}
+body{font-family:IT,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;background:var(--bg);font-feature-settings:"ss01","cv11"}
+.h1,.h2,.sh-t,.disp,.logo,.jk li,.vid .cap b,.step2 h3,.done h3,.ftr .t,.steps2 em,.jk-n,.cnt{font-family:IT,sans-serif;text-transform:none}
+.h2{font-weight:600;font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-.035em}
+.jk li{font-weight:500;font-size:19px;letter-spacing:-.01em}
+.vid .cap b{font-weight:600;font-size:19px;letter-spacing:-.015em}
+.ftr .t{font-weight:600;letter-spacing:-.03em}
+.logo{font-weight:600;font-size:18px;letter-spacing:-.02em;text-transform:none}
+.btn{background:var(--acc);color:#0A0B0D;font-weight:600;font-size:16px;min-height:56px;letter-spacing:-.005em}
+.btn:hover{background:#fff}
+.hdr .wrap{height:64px}
+.htel b{width:40px;height:40px;box-shadow:inset 0 0 0 1px var(--line-2)}
+/* hero */
+.hero{background:var(--bg)}
+.hero-ph::after{background:linear-gradient(180deg,rgba(10,11,13,.55) 0,rgba(10,11,13,0) 18%,rgba(10,11,13,.15) 34%,rgba(10,11,13,.86) 52%,var(--bg) 64%)}
+.hero-in{padding-top:0;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.kick{color:var(--mu);font-size:14px;font-weight:500;letter-spacing:-.005em;text-transform:none;gap:10px}
+.kick::before{width:6px;height:6px;border-radius:50%;background:#C9A86A}
+.h1{margin-top:14px;font-weight:600;font-size:40px;line-height:1.02;letter-spacing:-.04em;max-width:none;text-wrap:balance}
+.hero .sub{margin-top:16px;font-size:16px;line-height:1.5;color:var(--mu);max-width:34ch}
+.hero .btn{margin-top:28px;width:100%;padding:0 22px 0 26px}
+.clr{margin-top:18px;gap:12px;font-size:13px;line-height:1.35;color:var(--mu)}
+.sw-row i{width:20px;height:20px;box-shadow:0 0 0 2px var(--bg),inset 0 0 0 1px rgba(255,255,255,.16);margin-left:-5px}
+.dots{display:none}
+@media(min-width:900px){
+  .hero-ph::after{background:linear-gradient(90deg,var(--bg) 0,rgba(10,11,13,.82) 30%,rgba(10,11,13,.1) 66%),linear-gradient(180deg,rgba(10,11,13,.4) 0,rgba(10,11,13,0) 20%,rgba(10,11,13,0) 80%,var(--bg) 100%)}
+  .hero-in{padding-top:96px;padding-bottom:64px}
+  .h1{font-size:clamp(56px,5.4vw,80px);max-width:12ch}
+  .hero .sub{font-size:18px}
+  .hero .btn{width:auto;min-width:300px}
+  .dots{display:grid}
+}
+.sticky .btn{min-height:52px;font-size:15px}
+.btn.ghost2{background:rgba(10,11,13,.9);color:var(--fg)}
+.sheet{font-family:IT,sans-serif}.sh-t{font-weight:600;letter-spacing:-.035em;font-size:34px;line-height:1.05}
+.step2 h3,.done h3{font-weight:600;letter-spacing:-.025em;font-size:24px}
+.sheet .btn{background:#0A0B0D;color:#fff}
+.steps2 em{color:var(--fg)}
 </style>
 </head>
 <body>
@@ -228,7 +267,7 @@ body.lock{overflow:hidden}
   <div class="hero-ph"><img src="img/hero-fasad.webp" width="1080" height="720" alt="Фасад со стоечно-ригельным остеклением" fetchpriority="high"></div>
   <div class="wrap hero-in">
     <p class="kick">Без замены остекления и&nbsp;вызова альпинистов</p>
-    <h1 id="h1" class="h1">Утепление и&nbsp;шумоизоляция панорамных окон</h1>
+    <h1 id="h1" class="h1">Утепление и&nbsp;шумоизоляция панорамных&nbsp;окон</h1>
     <p class="sub">Сделаем помещение с&nbsp;панорамными окнами тёплым и&nbsp;тихим. Работаем на&nbsp;чистовую отделку: без сверления, шума и&nbsp;пыли.</p>
     <button class="btn" type="button" data-open id="heroCta">Смета за&nbsp;30&nbsp;минут <svg aria-hidden="true"><use href="#arr"/></svg></button>
     <p class="clr"><span class="sw-row" aria-hidden="true"><i style="--c:#F1F0EC"></i><i style="--c:#C4C5C3"></i><i style="--c:#4A4D52"></i><i style="--c:#1F2023"></i><i style="--c:#B98A5E"></i><i style="--c:#6E4E36"></i></span><span>800 вариантов цветов и&nbsp;200 вариантов ламинации</span></p>
