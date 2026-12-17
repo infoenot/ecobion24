@@ -72,6 +72,22 @@ button,input,select{font:inherit;color:inherit}
 .hero-pic img{width:100%;height:100%;object-fit:cover}
 .hero-pic span{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
 @media(max-width:959px){.hero-pic{aspect-ratio:16/10}}
+/* конструктор цвета */
+.hero-pic.cfg{aspect-ratio:auto;overflow:visible;background:none}
+.cfg-img{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;background:var(--soft)}
+.cfg-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.cfg-img img.on{opacity:1}
+.cfg-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;flex-wrap:wrap}
+.cfg-t{display:flex;flex-direction:column;line-height:1.25}
+.cfg-t small{font-size:13px;color:var(--muted)}
+.cfg-t b{font-size:17px;font-weight:600}
+.cfg-sw{display:flex;gap:10px}
+.sw{width:36px;height:36px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);position:relative}
+.sw::after{content:"";position:absolute;inset:-5px;border-radius:50%;box-shadow:0 0 0 2px transparent;transition:box-shadow .15s}
+.sw:hover::after{box-shadow:0 0 0 2px var(--line)}
+.sw.on::after{box-shadow:0 0 0 2px var(--ink)}
+@media(max-width:959px){.cfg-img{aspect-ratio:16/11}}
+@media(max-width:420px){.sw{width:32px;height:32px}.cfg-sw{gap:8px}}
 
 /* form card */
 .card{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 12px 40px -24px rgba(0,0,0,.25)}
@@ -214,6 +230,7 @@ input.bad{border-color:#D92D20}
         </div>
 
         <form class="step2" hidden novalidate>
+          <input type="hidden" name="color" value="Дуб">
           <p class="ok-line">Заявка принята. Перезвоним в&nbsp;течение 30&nbsp;минут.</p>
           <h2 style="margin-top:18px">Ответьте на&nbsp;4&nbsp;вопроса&nbsp;— смета будет точнее</h2>
           <div class="q"><p>Ваш ЖК</p><input type="text" name="jk" placeholder="Например, Хайд"></div>
@@ -253,9 +270,26 @@ input.bad{border-color:#D92D20}
       </div>
     </div>
 
-    <figure class="hero-pic" style="margin:0">
-      <img src="img/kvartira-okna-v-pol-900.webp" srcset="img/kvartira-okna-v-pol-480.webp 480w, img/kvartira-okna-v-pol-900.webp 900w" sizes="(min-width:960px) 45vw, 100vw" width="900" height="600" alt="Панорамные окна в пол с коробами на стойках" fetchpriority="high">
-      <span>Короба на&nbsp;стойках окна в&nbsp;пол</span>
+    <figure class="hero-pic cfg" style="margin:0">
+      <div class="cfg-img" role="img" aria-label="Панорамные окна в пол: стойки в коробах выбранного цвета">
+        <img src="img/color/c_oak.webp" width="900" height="600" alt="" data-c="oak" class=on fetchpriority=high>
+        <img src="img/color/c_white.webp" width="900" height="600" alt="" data-c="white" loading=lazy>
+        <img src="img/color/c_light.webp" width="900" height="600" alt="" data-c="light" loading=lazy>
+        <img src="img/color/c_graphite.webp" width="900" height="600" alt="" data-c="graphite" loading=lazy>
+        <img src="img/color/c_black.webp" width="900" height="600" alt="" data-c="black" loading=lazy>
+        <img src="img/color/c_bronze.webp" width="900" height="600" alt="" data-c="bronze" loading=lazy>
+      </div>
+      <figcaption class="cfg-bar">
+        <div class="cfg-t"><small>Цвет короба на&nbsp;стойках</small><b class="js-cname">Дуб</b></div>
+        <div class="cfg-sw" role="group" aria-label="Цвет короба">
+        <button type="button" class="sw on" data-c="oak" data-n="Дуб" style="--c:#C8925A" aria-pressed="true" aria-label="Дуб"></button>
+        <button type="button" class="sw" data-c="white" data-n="Белый" style="--c:#ECEBE7" aria-pressed="false" aria-label="Белый"></button>
+        <button type="button" class="sw" data-c="light" data-n="Светло‑серый" style="--c:#C4C5C3" aria-pressed="false" aria-label="Светло‑серый"></button>
+        <button type="button" class="sw" data-c="graphite" data-n="Графит" style="--c:#4A4D52" aria-pressed="false" aria-label="Графит"></button>
+        <button type="button" class="sw" data-c="black" data-n="Чёрный" style="--c:#202022" aria-pressed="false" aria-label="Чёрный"></button>
+        <button type="button" class="sw" data-c="bronze" data-n="Бронза" style="--c:#786048" aria-pressed="false" aria-label="Бронза"></button>
+        </div>
+      </figcaption>
     </figure>
   </div>
 </section>
@@ -344,6 +378,14 @@ input.bad{border-color:#D92D20}
   <a class="btn" href="#smeta">Смета за 30 минут</a>
 </nav>
 
+<script>
+(function(){var f=document.querySelector('.cfg');if(!f)return;var nm=f.querySelector('.js-cname');
+f.querySelectorAll('.sw').forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.c;
+f.querySelectorAll('.cfg-img img').forEach(function(i){var on=i.dataset.c===c;i.classList.toggle('on',on);if(on)i.loading='eager'});
+f.querySelectorAll('.sw').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+nm.textContent=b.dataset.n;var h=document.querySelector('input[name=color]');if(h)h.value=b.dataset.n;});});
+setTimeout(function(){f.querySelectorAll('.cfg-img img').forEach(function(i){i.loading='eager'})},1500);})();
+</script>
 <script>
 (()=>{
 // ЖК: имя → фото появится позже (заглушка)
