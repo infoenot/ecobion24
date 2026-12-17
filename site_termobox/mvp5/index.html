@@ -239,6 +239,29 @@ body{font-family:IT,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px
 .step2 h3,.done h3{font-weight:600;letter-spacing:-.025em;font-size:24px}
 .sheet .btn{background:#0A0B0D;color:#fff}
 .steps2 em{color:var(--fg)}
+
+/* ===== v5.2: раскладка как в v2 ===== */
+:root{--gold:#D9C37E}
+.btn{background:var(--gold);color:#14161A}.btn:hover{background:#E4D093}
+.sheet .btn{background:#14161A;color:#fff}
+.hero{align-items:stretch}
+.hero-ph img{object-position:50% 50%}
+.hero-ph::after{background:linear-gradient(180deg,rgba(10,11,13,.45) 0,rgba(10,11,13,.05) 16%,rgba(10,11,13,.2) 32%,rgba(10,11,13,.55) 55%,rgba(10,11,13,.85) 82%,rgba(10,11,13,.95) 100%)}
+.hero-in{display:flex;flex-direction:column;justify-content:flex-end;padding-top:96px;padding-bottom:0;min-height:100svh}
+.kick{color:rgba(243,241,236,.85)}
+.kick::before{background:var(--gold)}
+.h1{font-weight:500;font-size:44px;line-height:1.02;letter-spacing:-.045em}
+.hero .sub{color:rgba(243,241,236,.82);font-size:17px}
+.hero .btn{width:auto;min-width:0;align-self:flex-start;gap:20px;padding:0 24px 0 28px;margin-top:28px}
+.clr{margin:32px calc(-1*var(--pad)) 0;padding:20px var(--pad) max(24px,env(safe-area-inset-bottom));border-top:1px solid rgba(243,241,236,.18);gap:14px;font-size:14px;color:rgba(243,241,236,.82)}
+.sw-row i{width:28px;height:28px;margin-left:-7px;box-shadow:0 0 0 2px rgba(10,11,13,.9),inset 0 0 0 1px rgba(255,255,255,.16)}
+@media(min-width:900px){
+  .hero-ph::after{background:linear-gradient(90deg,rgba(10,11,13,.85) 0,rgba(10,11,13,.55) 36%,rgba(10,11,13,.05) 70%),linear-gradient(180deg,rgba(10,11,13,.4) 0,rgba(10,11,13,0) 20%,rgba(10,11,13,0) 70%,rgba(10,11,13,.9) 100%)}
+  .hero-in{padding-top:120px}
+  .h1{font-size:clamp(60px,5.6vw,84px);letter-spacing:-.035em}
+  .hero .sub{font-size:19px;max-width:36ch}
+  .clr{margin-left:0;margin-right:0;padding-left:0;padding-right:0;max-width:640px}
+}
 </style>
 </head>
 <body>
@@ -264,13 +287,13 @@ body{font-family:IT,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px
 <main>
 <!-- 1. первый экран -->
 <section class="hero" id="top" aria-labelledby="h1">
-  <div class="hero-ph"><img src="img/hero-fasad.webp" width="1080" height="720" alt="Фасад со стоечно-ригельным остеклением" fetchpriority="high"></div>
+  <div class="hero-ph"><img src="img/hero-oak.webp" width="900" height="600" alt="Угловое панорамное окно: стойки и ригели закрыты коробами" fetchpriority="high"></div>
   <div class="wrap hero-in">
     <p class="kick">Без замены остекления и&nbsp;вызова альпинистов</p>
     <h1 id="h1" class="h1">Утепление и&nbsp;шумоизоляция панорамных&nbsp;окон</h1>
     <p class="sub">Сделаем помещение с&nbsp;панорамными окнами тёплым и&nbsp;тихим. Работаем на&nbsp;чистовую отделку: без сверления, шума и&nbsp;пыли.</p>
     <button class="btn" type="button" data-open id="heroCta">Смета за&nbsp;30&nbsp;минут <svg aria-hidden="true"><use href="#arr"/></svg></button>
-    <p class="clr"><span class="sw-row" aria-hidden="true"><i style="--c:#F1F0EC"></i><i style="--c:#C4C5C3"></i><i style="--c:#4A4D52"></i><i style="--c:#1F2023"></i><i style="--c:#B98A5E"></i><i style="--c:#6E4E36"></i></span><span>800 вариантов цветов и&nbsp;200 вариантов ламинации</span></p>
+    <div class="clr"><span class="sw-row" aria-hidden="true"><i style="--c:#C8925A"></i><i style="--c:#F1F0EC"></i><i style="--c:#C4C5C3"></i><i style="--c:#4A4D52"></i><i style="--c:#1F2023"></i><i style="--c:#786048"></i></span><span>800 вариантов цветов<br>и&nbsp;200 вариантов ламинации</span></div>
   </div>
 </section>
 
