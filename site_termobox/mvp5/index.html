@@ -245,7 +245,8 @@ body{font-family:IT,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px
 .btn{background:var(--gold);color:#14161A}.btn:hover{background:#E4D093}
 .sheet .btn{background:#14161A;color:#fff}
 .hero{align-items:stretch}
-.hero-ph img{object-position:50% 50%}
+.hero-ph img{object-position:22% 50%}
+@media(min-width:900px){.hero-ph img{object-position:50% 50%}}
 .hero-ph::after{background:linear-gradient(180deg,rgba(10,11,13,.45) 0,rgba(10,11,13,.05) 16%,rgba(10,11,13,.2) 32%,rgba(10,11,13,.55) 55%,rgba(10,11,13,.85) 82%,rgba(10,11,13,.95) 100%)}
 .hero-in{display:flex;flex-direction:column;justify-content:flex-end;padding-top:96px;padding-bottom:0;min-height:100svh}
 .kick{color:rgba(243,241,236,.85)}
@@ -287,7 +288,7 @@ body{font-family:IT,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px
 <main>
 <!-- 1. первый экран -->
 <section class="hero" id="top" aria-labelledby="h1">
-  <div class="hero-ph"><img src="img/hero-oak.webp" width="900" height="600" alt="Угловое панорамное окно: стойки и ригели закрыты коробами" fetchpriority="high"></div>
+  <div class="hero-ph"><img src="img/hero-lattice.webp" width="626" height="417" alt="Фасад со стоечно-ригельным остеклением" fetchpriority="high"></div>
   <div class="wrap hero-in">
     <p class="kick">Без замены остекления и&nbsp;вызова альпинистов</p>
     <h1 id="h1" class="h1">Утепление и&nbsp;шумоизоляция панорамных&nbsp;окон</h1>
