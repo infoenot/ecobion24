@@ -107,15 +107,15 @@ h1,h2,h3,p,li,dd,summary,.lb,.cap{text-wrap:balance}
 .hr{display:flex;align-items:center;gap:8px}
 .ic{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.45);border-radius:var(--r);color:#fff}
 .hdr.s .ic{border-color:var(--line);color:var(--ink)}.ic svg{width:17px;height:17px}
-.hdr .btn{height:38px;padding:0 14px;font-size:11px;display:none}
+.hdr.s .btn{background:var(--ink);color:#fff}.hdr .btn{height:38px;padding:0 14px;font-size:11px;display:none}
 .htel{display:none;font:500 13px/1 var(--ft);text-decoration:none;color:#fff;letter-spacing:.02em}.hdr.s .htel{color:var(--ink)}
 @media(min-width:900px){.hdr nav,.htel,.hdr .btn{display:flex}.hdr .ic{display:none}}
 /* первый экран */
 .hero{position:relative;min-height:100svh;color:#fff;display:flex;flex-direction:column}
-.hero>.ph{position:absolute;inset:0}.hero>.ph .ph-l,.end>.ph .ph-l{top:72px;bottom:auto;left:auto;right:var(--g);text-align:right;max-width:46%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.55) 0%,rgba(10,14,20,.05) 38%,rgba(10,14,20,.15) 60%,rgba(10,14,20,.78) 100%)}
+.hero>.ph{position:absolute;inset:0}.ph.bg{background:#0d1118}.ph.bg img{width:100%;height:100%;object-fit:cover;object-position:70% 50%}.end-bg img{object-position:20% 60%}.hero>.ph .ph-l,.end>.ph .ph-l{top:72px;bottom:auto;left:auto;right:var(--g);text-align:right;max-width:46%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.55) 0%,rgba(10,14,20,.1) 38%,rgba(10,14,20,.35) 60%,rgba(10,14,20,.85) 100%)}
 .hero-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding-top:96px;padding-bottom:24px;width:100%}
-.hero .H{font-size:clamp(30px,8.9vw,112px)}
+.hero .H{font-size:clamp(30px,min(8.9vw,10.5vh),104px)}
 .hero .t1{max-width:12ch}
 .hero .note{font:400 12px/1.5 var(--ft);max-width:30ch;margin-top:16px;opacity:.85;letter-spacing:.01em}
 .hero .t2{margin-top:auto;padding-top:48px;text-align:right;align-self:stretch;overflow-wrap:anywhere}
@@ -272,7 +272,7 @@ hdr = f'''<header class="hdr" id="hdr"><div class="wrap">
 </div></header>'''
 
 hero = f'''<section class="hero" id="top" aria-labelledby="h1">
-{ph('новостройка с панорамным остеклением, вечер','dk')}
+<div class="ph bg"><picture><source media="(max-width:700px)" srcset="hero-city-m.webp"><img src="hero-city.webp" width="1672" height="941" alt="Вечерний город: жилые башни с панорамным остеклением" fetchpriority="high"></picture></div>
 <div class="wrap hero-in">
  <h1 id="h1" class="vh">Утепление и шумоизоляция панорамного остекления</h1>
  <p class="H t1" aria-hidden="true">Утепление и&nbsp;шумоизоляция</p>
@@ -333,7 +333,7 @@ faqs = f'''<section class="sec" id="faq" aria-labelledby="faq-h"><div class="wra
 <div class="faq">{''.join(f'<details><summary>{q}<i></i></summary><div class="a"><p>{a}</p></div></details>' for q,a in faq)}</div>
 </div></section>'''
 
-end = f'''<section class="end" aria-labelledby="end-h">{ph('фасад жилого комплекса, сумерки','dk')}
+end = f'''<section class="end" aria-labelledby="end-h"><div class="ph bg end-bg"><img src="hero-city.webp" width="1672" height="941" alt="" loading="lazy"></div>
 <div class="wrap"><div><h2 class="H" id="end-h">Пришлите фото<br><span class="g">окна</span></h2>
 <p class="sub">Посчитаем смету за&nbsp;30&nbsp;минут и&nbsp;пришлём в&nbsp;мессенджер. Замер&nbsp;— бесплатно.</p></div>
 <div class="cta" style="justify-content:start"><button class="btn w" type="button" data-open>Смета за&nbsp;30&nbsp;мин <svg aria-hidden="true"><use href="#arr"/></svg></button><a class="btn o" href="tel:{TEL}">Консультация</a></div>

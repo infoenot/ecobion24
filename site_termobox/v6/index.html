@@ -42,15 +42,15 @@ h1,h2,h3,p,li,dd,summary,.lb,.cap{text-wrap:balance}
 .hr{display:flex;align-items:center;gap:8px}
 .ic{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.45);border-radius:var(--r);color:#fff}
 .hdr.s .ic{border-color:var(--line);color:var(--ink)}.ic svg{width:17px;height:17px}
-.hdr .btn{height:38px;padding:0 14px;font-size:11px;display:none}
+.hdr.s .btn{background:var(--ink);color:#fff}.hdr .btn{height:38px;padding:0 14px;font-size:11px;display:none}
 .htel{display:none;font:500 13px/1 var(--ft);text-decoration:none;color:#fff;letter-spacing:.02em}.hdr.s .htel{color:var(--ink)}
 @media(min-width:900px){.hdr nav,.htel,.hdr .btn{display:flex}.hdr .ic{display:none}}
 /* первый экран */
 .hero{position:relative;min-height:100svh;color:#fff;display:flex;flex-direction:column}
-.hero>.ph{position:absolute;inset:0}.hero>.ph .ph-l,.end>.ph .ph-l{top:72px;bottom:auto;left:auto;right:var(--g);text-align:right;max-width:46%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.55) 0%,rgba(10,14,20,.05) 38%,rgba(10,14,20,.15) 60%,rgba(10,14,20,.78) 100%)}
+.hero>.ph{position:absolute;inset:0}.ph.bg{background:#0d1118}.ph.bg img{width:100%;height:100%;object-fit:cover;object-position:70% 50%}.end-bg img{object-position:20% 60%}.hero>.ph .ph-l,.end>.ph .ph-l{top:72px;bottom:auto;left:auto;right:var(--g);text-align:right;max-width:46%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.55) 0%,rgba(10,14,20,.1) 38%,rgba(10,14,20,.35) 60%,rgba(10,14,20,.85) 100%)}
 .hero-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding-top:96px;padding-bottom:24px;width:100%}
-.hero .H{font-size:clamp(30px,8.9vw,112px)}
+.hero .H{font-size:clamp(30px,min(8.9vw,10.5vh),104px)}
 .hero .t1{max-width:12ch}
 .hero .note{font:400 12px/1.5 var(--ft);max-width:30ch;margin-top:16px;opacity:.85;letter-spacing:.01em}
 .hero .t2{margin-top:auto;padding-top:48px;text-align:right;align-self:stretch;overflow-wrap:anywhere}
@@ -193,7 +193,7 @@ h1,h2,h3,p,li,dd,summary,.lb,.cap{text-wrap:balance}
 <div class="hr"><a class="htel" href="tel:+79219503860">+7 921 950‑38‑60</a><a class="ic" href="tel:+79219503860" aria-label="Позвонить: +7 921 950‑38‑60"><svg><use href="#tel"/></svg></a>
 <button class="btn w" type="button" data-open>Смета за&nbsp;30&nbsp;мин</button></div>
 </div></header><main><section class="hero" id="top" aria-labelledby="h1">
-<div class="ph dk" role="img" aria-label="Фото: новостройка с панорамным остеклением, вечер"><svg class="ph-g" aria-hidden="true"><use href="#facade"/></svg><span class="ph-l">[ фото ] новостройка с панорамным остеклением, вечер</span></div>
+<div class="ph bg"><picture><source media="(max-width:700px)" srcset="hero-city-m.webp"><img src="hero-city.webp" width="1672" height="941" alt="Вечерний город: жилые башни с панорамным остеклением" fetchpriority="high"></picture></div>
 <div class="wrap hero-in">
  <h1 id="h1" class="vh">Утепление и шумоизоляция панорамного остекления</h1>
  <p class="H t1" aria-hidden="true">Утепление и&nbsp;шумоизоляция</p>
@@ -258,7 +258,7 @@ h1,h2,h3,p,li,dd,summary,.lb,.cap{text-wrap:balance}
 </div></section><section class="sec" id="faq" aria-labelledby="faq-h"><div class="wrap faq-g">
 <h2 class="H" id="faq-h">Частые<br><span class="g">вопросы</span></h2>
 <div class="faq"><details><summary>Как посчитать смету без выезда?<i></i></summary><div class="a"><p>Нужны фото окна целиком и&nbsp;стойки вблизи, название ЖК и&nbsp;примерные размеры. По&nbsp;ним считаем ориентировочную смету за&nbsp;30&nbsp;минут. Точную цену фиксируем после замера&nbsp;— он бесплатный.</p></div></details><details><summary>Что именно вы делаете с&nbsp;окном?<i></i></summary><div class="a"><p>Закрываем холодные стойки и&nbsp;ригели утеплёнными коробами из&nbsp;ПВХ‑сэндвича 10&nbsp;мм. Внутрь&nbsp;— шумоизоляция. Для тишины с&nbsp;улицы вклеиваем изнутри шумозащитное стекло или стеклопакет в&nbsp;глухие поля.</p></div></details><details><summary>Меняется ли вид из&nbsp;окна?<i></i></summary><div class="a"><p>Стекло и&nbsp;рамы остаются на&nbsp;месте, створки открываются как раньше. Проём уменьшается максимум на&nbsp;10&nbsp;мм.</p></div></details><details><summary>Нужно ли согласование с&nbsp;управляющей компанией?<i></i></summary><div class="a"><p>Работаем изнутри квартиры, фасад не&nbsp;трогаем и&nbsp;профиль не&nbsp;сверлим. Правила ЖК соблюдаем: время работ, пропуска, вывоз мусора.</p></div></details><details><summary>Сколько длится монтаж?<i></i></summary><div class="a"><p>1–3&nbsp;дня на&nbsp;квартиру. Короба делаем заранее по&nbsp;замеру, на&nbsp;объекте только клеим&nbsp;— без перфоратора и&nbsp;пыли.</p></div></details><details><summary>Можно сделать в&nbsp;цвет интерьера?<i></i></summary><div class="a"><p>Да: белый, 800 цветов RAL или 200 вариантов ламинации под дерево. Образцы привозим на&nbsp;замер.</p></div></details><details><summary>Работаете с&nbsp;коммерческими помещениями?<i></i></summary><div class="a"><p>Да: салоны, клиники, рестораны, офисы. Договор с&nbsp;юрлицом, оплата по&nbsp;счёту. Монтируем по&nbsp;секциям, чтобы помещение продолжало работать.</p></div></details></div>
-</div></section><section class="end" aria-labelledby="end-h"><div class="ph dk" role="img" aria-label="Фото: фасад жилого комплекса, сумерки"><svg class="ph-g" aria-hidden="true"><use href="#facade"/></svg><span class="ph-l">[ фото ] фасад жилого комплекса, сумерки</span></div>
+</div></section><section class="end" aria-labelledby="end-h"><div class="ph bg end-bg"><img src="hero-city.webp" width="1672" height="941" alt="" loading="lazy"></div>
 <div class="wrap"><div><h2 class="H" id="end-h">Пришлите фото<br><span class="g">окна</span></h2>
 <p class="sub">Посчитаем смету за&nbsp;30&nbsp;минут и&nbsp;пришлём в&nbsp;мессенджер. Замер&nbsp;— бесплатно.</p></div>
 <div class="cta" style="justify-content:start"><button class="btn w" type="button" data-open>Смета за&nbsp;30&nbsp;мин <svg aria-hidden="true"><use href="#arr"/></svg></button><a class="btn o" href="tel:+79219503860">Консультация</a></div>
