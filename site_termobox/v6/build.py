@@ -12,25 +12,31 @@ def ph(label, cls=''):
     return f'<div class="ph {cls}" role="img" aria-label="Фото: {label}"><svg class="ph-g" aria-hidden="true"><use href="#facade"/></svg><span class="ph-l">[ фото ] {label}</span></div>'
 
 tiles0 = [
- ('01','Тёплые<br>стойки','П‑образный короб закрывает алюминиевую стойку. Внутри — шумоизоляция.', None),
- ('02','Тише<br>с улицы','Изнутри вклеиваем шумозащитное стекло 6&nbsp;мм или стеклопакет в&nbsp;глухие поля.', 'ph:гостиная с окнами в пол, вечер'),
- ('', '10&nbsp;мм','Максимум, на&nbsp;который уменьшается световой проём.', 'num'),
- ('03','Без<br>альпинистов','Работаем изнутри квартиры. Фасад и&nbsp;профиль не&nbsp;трогаем.', None),
- ('05','На чистовую<br>отделку','Короба делаем по&nbsp;замеру в&nbsp;цехе, на&nbsp;объекте клеим. Без перфоратора и&nbsp;пыли.', 'ph:стойка с коробом крупно'),
+ ('01','Стойки<br>под коробом','П‑образный короб из&nbsp;ПВХ‑сэндвича 10&nbsp;мм закрывает холодную стойку. Под ним&nbsp;— шумоизоляция.', None),
+ ('02','Тише<br>с улицы','Изнутри вклеиваем шумозащитное стекло 6&nbsp;мм или стеклопакет в&nbsp;глухие поля.', 'noise'),
+ ('', '10&nbsp;мм','На&nbsp;столько максимум сужается световой проём.', 'num'),
+ ('03','Без<br>альпинистов','Работаем изнутри помещения. Фасад не&nbsp;трогаем, профиль не&nbsp;сверлим.', None),
+ ('05','Можно<br>после ремонта','Короба делаем по&nbsp;замеру в&nbsp;цехе, на&nbsp;объекте клеим. Без перфоратора и&nbsp;пыли.', 'draw'),
  ('04','В цвет<br>интерьера','800 цветов RAL и&nbsp;200 вариантов ламинации. Образцы привозим на&nbsp;замер.', None),
 ]
 tiles=[tiles0[i] for i in (0,1,2,3,5,4)]
+import random; random.seed(7)
+NOISE=[(.25+.75*abs(random.gauss(.5,.3))%1, random.random()) for _ in range(44)]
+DRAW='''<svg class="sheet-d" viewBox="0 0 200 240" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path class="dr" d="M20 20H180V220H20Z"/><path class="dr" d="M60 20V220M100 20V220M140 20V220M20 150H180"/><path class="dr" d="M95 20V220H105V20" stroke-width="2"/><path class="dr" d="M55 20V220H65V20" stroke-width="2"/><path class="dr" d="M135 20V220H145V20" stroke-width="2"/><path d="M20 230H180M20 226v8M180 226v8" opacity=".5"/></g></svg><span class="stamp">лист 05 · м 1:50 · термобокс</span>'''
 def tile(t):
     n,h,p,kind = t
     if kind=='num':
-        return f'<article class="tl tl-num"><b>{h}</b><p>{p}</p></article>'
-    if kind and kind.startswith('ph:'):
-        return f'<article class="tl tl-ph">{ph(kind[3:],"sm")}<div class="tl-in"><span class="lb">[{n}]</span><h3>{h}</h3><p>{p}</p></div></article>'
+        return f'<article class="tl tl-num"><span class="lb">[факт]</span><b>{h}</b><span class="dim" aria-hidden="true"></span><p>{p}</p></article>'
+    if kind=='noise':
+        bars=''.join(f'<i style="--h:{h_:.2f};--d:{d_:.2f}"></i>' for h_,d_ in NOISE)
+        return f'<article class="tl tl-noise"><span class="lb">[{n}]</span><h3>{h}</h3><div class="meter" aria-hidden="true">{bars}</div><div class="mlab" aria-hidden="true"><span>улица</span><span>дома</span></div><p>{p}</p></article>'
+    if kind=='draw':
+        return f'<article class="tl tl-draw"><span class="lb">[{n}]</span><h3>{h}</h3>{DRAW}<p>{p}</p></article>'
     return f'<article class="tl"><span class="lb">[{n}]</span><h3>{h}</h3><p>{p}</p></article>'
 
 steps = [
  ('Фото и&nbsp;смета','Присылаете фото окна и&nbsp;название ЖК. Считаем ориентировочную смету.','30 мин'),
- ('Замер','Инженер приезжает с&nbsp;образцами цветов, фиксирует размеры и&nbsp;цену.','бесплатно'),
+ ('Замер','Инженер приезжает с&nbsp;образцами цветов, снимает размеры и&nbsp;называет точную цену.','бесплатно'),
  ('Договор','Подписываем договор со&nbsp;сметой и&nbsp;чертежом окон.','предоплата 70&nbsp;%'),
  ('Изготовление','Короба и&nbsp;стекло делаем по&nbsp;размерам замера.','по замеру'),
  ('Монтаж','Клеим короба и&nbsp;стекло изнутри. Мебель накрываем, мусор увозим.','1–3 дня'),
@@ -40,35 +46,41 @@ faq = [
  ('Как посчитать смету без выезда?','Нужны фото окна целиком и&nbsp;стойки вблизи, название ЖК и&nbsp;примерные размеры. По&nbsp;ним считаем ориентировочную смету за&nbsp;30&nbsp;минут. Точную цену фиксируем после замера&nbsp;— он бесплатный.'),
  ('Что именно вы делаете с&nbsp;окном?','Закрываем холодные стойки и&nbsp;ригели утеплёнными коробами из&nbsp;ПВХ‑сэндвича 10&nbsp;мм. Внутрь&nbsp;— шумоизоляция. Для тишины с&nbsp;улицы вклеиваем изнутри шумозащитное стекло или стеклопакет в&nbsp;глухие поля.'),
  ('Меняется ли вид из&nbsp;окна?','Стекло и&nbsp;рамы остаются на&nbsp;месте, створки открываются как раньше. Проём уменьшается максимум на&nbsp;10&nbsp;мм.'),
- ('Нужно ли согласование с&nbsp;управляющей компанией?','Работаем изнутри квартиры, фасад не&nbsp;трогаем и&nbsp;профиль не&nbsp;сверлим. Правила ЖК соблюдаем: время работ, пропуска, вывоз мусора.'),
+ ('Нужно ли согласование с&nbsp;управляющей компанией?','Фасад не&nbsp;меняется, профиль не&nbsp;сверлим&nbsp;— работаем изнутри помещения. Сами оформляем пропуска, работаем в&nbsp;часы, разрешённые ЖК, вывозим мусор.'),
  ('Сколько длится монтаж?','1–3&nbsp;дня на&nbsp;квартиру. Короба делаем заранее по&nbsp;замеру, на&nbsp;объекте только клеим&nbsp;— без перфоратора и&nbsp;пыли.'),
  ('Можно сделать в&nbsp;цвет интерьера?','Да: белый, 800 цветов RAL или 200 вариантов ламинации под дерево. Образцы привозим на&nbsp;замер.'),
  ('Работаете с&nbsp;коммерческими помещениями?','Да: салоны, клиники, рестораны, офисы. Договор с&nbsp;юрлицом, оплата по&nbsp;счёту. Монтируем по&nbsp;секциям, чтобы помещение продолжало работать.'),
 ]
 vids = [('okno-zakat-960.webp','Окно в&nbsp;пол','Короба на&nbsp;стойках после монтажа'),
         ('montazh-koroba-506.webp','Монтаж','Короб клеим на&nbsp;стойку без сверления'),
-        ('butil-lenta-506.webp','Шумоизоляция','Что внутри короба'),
-        ('posle-506.webp','Лоджия','Готовый результат')]
+        ('butil-lenta-506.webp','Под коробом','Шумоизоляционная лента на&nbsp;стойке'),
+        ('posle-506.webp','Лоджия','Короба в&nbsp;цвет рамы после монтажа')]
 
 # сечение стойки: тонкие линии, номера-выноски
-SECTION = '''<svg class="sect" viewBox="0 0 520 300" aria-labelledby="sect-t" role="img"><title id="sect-t">Сечение стойки с термокоробом</title>
+SECTION = '''<svg class="sect" viewBox="0 0 520 300" aria-labelledby="sect-t" role="img"><title id="sect-t">Сечение стойки с термокоробом, вид сверху</title>
+<defs><linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B48A" stop-opacity="0"/><stop offset="1" stop-color="#E9B48A" stop-opacity=".45"/></linearGradient>
+<linearGradient id="cold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FA3C8" stop-opacity=".45"/><stop offset="1" stop-color="#7FA3C8" stop-opacity="0"/></linearGradient>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#7FA3C8" stroke-width="1.2"/></pattern></defs>
+<rect class="z-cold" x="0" y="0" width="520" height="70" fill="url(#cold)"/>
+<rect class="z-warm" x="0" y="176" width="520" height="124" fill="url(#warm)"/>
 <g fill="none" stroke="currentColor" stroke-width="1">
- <path d="M20 70H228M292 70H500" stroke-width="1"/><path d="M20 76H228M292 76H500" stroke-width="1"/>
- <path d="M20 104H210M310 104H500" stroke-dasharray="4 3" opacity=".7"/>
- <rect x="228" y="40" width="64" height="120"/>
- <path d="M228 40l64 120M228 70l48 90M244 40l48 90M260 40l32 60M228 100l32 60" opacity=".35"/>
- <path d="M216 30v150h88V30" stroke-width="2.2"/>
- <path d="M222 36v138h76V36" opacity=".5"/>
- <path d="M196 180h128" opacity=".25"/>
+ <path d="M20 70H228M292 70H500M20 76H228M292 76H500"/>
+ <g data-s="1"><rect class="alu" x="228" y="40" width="64" height="120" fill="url(#hatch)"/></g>
+ <g data-s="2"><path class="dr" d="M222 40V166H298V40" stroke-width="5" stroke="#B8BEC6" stroke-linejoin="miter"/></g>
+ <g data-s="3" class="box"><path class="dr" d="M212 40V176H308V40" stroke-width="2.4"/><path d="M212 196H308M212 190v12M308 190v12" opacity=".6"/></g>
+ <g data-s="4"><path class="dr" d="M20 104H210M310 104H500" stroke-dasharray="5 4"/></g>
 </g>
-<g font-family="Inter,Arial" font-size="11" fill="currentColor">
- <text x="20" y="62">улица</text><text x="20" y="262" opacity=".7">комната</text>
- <text x="20" y="122" opacity=".7">шумозащитное стекло 6 мм</text>
+<g font-family="Inter,Arial" font-size="13" fill="currentColor">
+ <text x="20" y="58" letter-spacing="1">УЛИЦА</text><text x="20" y="290" letter-spacing="1">КОМНАТА</text>
+ <text x="20" y="94" opacity=".75">шумозащитное стекло 6 мм</text>
+ <text x="260" y="216" text-anchor="middle" opacity=".7">120 мм</text>
 </g>
-<g font-family="Inter,Arial" font-size="11" fill="currentColor"><circle cx="352" cy="58" r="11" fill="none" stroke="currentColor"/><text x="352" y="62" text-anchor="middle">1</text><path d="M341 58h-48" stroke="currentColor"/>
-<circle cx="352" cy="130" r="11" fill="none" stroke="currentColor"/><text x="352" y="134" text-anchor="middle">2</text><path d="M341 130h-42" stroke="currentColor"/>
-<circle cx="352" cy="200" r="11" fill="none" stroke="currentColor"/><text x="352" y="204" text-anchor="middle">3</text><path d="M341 200l-41-22" stroke="currentColor"/>
-<circle cx="168" cy="122" r="11" fill="none" stroke="currentColor"/><text x="168" y="126" text-anchor="middle">4</text><path d="M179 116l30-10" stroke="currentColor"/></g>
+<g class="co" font-family="Inter,Arial" font-size="13" fill="currentColor" stroke="currentColor">
+ <g data-c="1"><path d="M292 100H352" fill="none"/><rect x="352" y="89" width="22" height="22" fill="var(--bg2)"/><text x="363" y="104" text-anchor="middle" stroke="none">1</text></g>
+ <g data-c="2"><path d="M298 140H352" fill="none"/><rect x="352" y="129" width="22" height="22" fill="var(--bg2)"/><text x="363" y="144" text-anchor="middle" stroke="none">2</text></g>
+ <g data-c="3"><path d="M308 176L352 176" fill="none"/><rect x="352" y="165" width="22" height="22" fill="var(--bg2)"/><text x="363" y="180" text-anchor="middle" stroke="none">3</text></g>
+ <g data-c="4"><path d="M130 104V126" fill="none"/><rect x="119" y="126" width="22" height="22" fill="var(--bg2)"/><text x="130" y="141" text-anchor="middle" stroke="none">4</text></g>
+</g>
 </svg>'''
 
 CSS = r'''
@@ -85,7 +97,7 @@ h1,h2,h3,p,li,dd,summary,.lb,.cap{text-wrap:balance}
 .lb{font:500 11px/1 var(--ft);letter-spacing:.08em;color:var(--acc);text-transform:uppercase}
 .H{font:300 clamp(34px,8.6vw,92px)/.98 var(--fh);letter-spacing:-.01em;text-transform:uppercase}
 .H .g{color:#A6ABB2}
-.split{display:grid;gap:4px}.split .r{justify-self:end;text-align:right}
+.split{display:grid;gap:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 22px;border-radius:var(--r);background:var(--ink);color:#fff;font:500 12px/1 var(--ft);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:opacity .2s}
 .btn:hover{opacity:.85}.btn svg{width:18px;height:18px}
 .btn.w{background:#fff;color:var(--ink)}.btn.o{background:transparent;border:1px solid currentColor}
@@ -112,25 +124,25 @@ h1,h2,h3,p,li,dd,summary,.lb,.cap{text-wrap:balance}
 @media(min-width:900px){.hdr nav,.htel,.hdr .btn{display:flex}.hdr .ic{display:none}}
 /* первый экран */
 .hero{position:relative;min-height:100svh;color:#fff;display:flex;flex-direction:column}
-.hero>.ph{position:absolute;inset:0}.ph.bg{background:#0d1118}.ph.bg img{width:100%;height:100%;object-fit:cover;object-position:70% 50%}.end-bg img{object-position:20% 60%}.hero>.ph .ph-l,.end>.ph .ph-l{top:72px;bottom:auto;left:auto;right:var(--g);text-align:right;max-width:46%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.55) 0%,rgba(10,14,20,.1) 38%,rgba(10,14,20,.35) 60%,rgba(10,14,20,.85) 100%)}
-.hero-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding-top:96px;padding-bottom:24px;width:100%}
-.hero .H{font-size:clamp(30px,min(8.9vw,10.5vh),104px)}
-.hero .t1{max-width:12ch}
+.hero>.ph{position:absolute;inset:0}.ph.bg{background:#0d1118}.ph.bg img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;filter:brightness(.62) saturate(.8)}.end-bg img{object-position:20% 60%}.hero>.ph .ph-l,.end>.ph .ph-l{top:72px;bottom:auto;left:auto;right:var(--g);text-align:right;max-width:46%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,11,16,.88) 0%,rgba(8,11,16,.6) 45%,rgba(8,11,16,.25) 100%),linear-gradient(180deg,rgba(8,11,16,.5) 0%,rgba(8,11,16,0) 30%,rgba(8,11,16,.75) 100%)}
+.hero-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-top:96px;padding-bottom:28px;width:100%}
+.hero .H{font-size:clamp(30px,min(8.6vw,9.4vh),96px)}
+.hh{margin-top:22px}.ln{display:block;overflow:hidden;padding-bottom:.04em}.ln>span{display:block}
 .hero .note{font:400 12px/1.5 var(--ft);max-width:30ch;margin-top:16px;opacity:.85;letter-spacing:.01em}
-.hero .t2{margin-top:auto;padding-top:48px;text-align:right;align-self:stretch;overflow-wrap:anywhere}
-.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:18px}
+.hero .t2{color:rgba(255,255,255,.5)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:40px}
 .tags span{font:500 10.5px/1 var(--ft);letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;border:1px solid rgba(255,255,255,.5);border-radius:var(--r);background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
-.hero .sub{font:400 15px/1.55 var(--ft);margin:22px 0 0 auto;max-width:44ch;text-align:right;opacity:.92}
+.hero .sub{font:400 15px/1.6 var(--ft);margin-top:18px;max-width:46ch;opacity:.9}
 .cta{display:grid;grid-template-columns:1fr;gap:8px;margin-top:22px}
 .cta .btn.o{color:#fff;border-color:rgba(255,255,255,.55)}
-@media(min-width:640px){.cta{grid-template-columns:auto auto;justify-content:end}}
+@media(min-width:640px){.cta{grid-template-columns:auto auto;justify-content:start}}
 @media(min-width:900px){.hero-in{padding-top:120px;padding-bottom:40px}.hero .note{font-size:13px}}
 /* блоки */
 .sec{padding:72px 0}@media(min-width:900px){.sec{padding:120px 0}}
 .shead{display:grid;gap:20px;margin-bottom:32px}
 .shead .lead{color:var(--mut);max-width:46ch;font-size:15px}
-@media(min-width:900px){.shead{gap:28px;margin-bottom:56px}.shead .lead{justify-self:end;text-align:right}.split{grid-template-columns:auto auto;justify-content:space-between;align-items:end}.split .r{align-self:end}}
+@media(min-width:900px){.shead{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}.shead .lead{padding-bottom:6px}}
 /* плитки */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--bg)}
 .tl{position:relative;background:var(--bg2);min-height:200px;padding:16px;display:flex;flex-direction:column}
@@ -191,7 +203,7 @@ h1,h2,h3,p,li,dd,summary,.lb,.cap{text-wrap:balance}
 .tot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:22px}
 .tot .k{font:500 11px/1.5 var(--ft);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .tot b{display:block;font:300 clamp(64px,18vw,120px)/.9 var(--fh);letter-spacing:-.03em;margin-top:8px}.tot b small{font-size:.3em;letter-spacing:0;margin-left:8px;color:var(--mut)}
-.tot .r{text-align:right;font:500 11px/1.7 var(--ft);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);max-width:20ch}
+.tot .r{font:500 11px/1.7 var(--ft);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);max-width:20ch}
 /* вопросы */
 .faq{border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
@@ -205,7 +217,7 @@ h1,h2,h3,p,li,dd,summary,.lb,.cap{text-wrap:balance}
 @media(min-width:900px){.faq-g{display:grid;grid-template-columns:1fr 1.4fr;gap:64px}}
 /* финал */
 .end{position:relative;color:#fff;min-height:560px;display:flex}
-.end>.ph{position:absolute;inset:0}.end::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.6),rgba(10,14,20,.25) 45%,rgba(10,14,20,.8))}
+.end>.ph{position:absolute;inset:0}.end::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,11,16,.9),rgba(8,11,16,.55) 55%,rgba(8,11,16,.3))}
 .end .wrap{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding-top:64px;padding-bottom:40px;width:100%}
 .end .H .g{color:rgba(255,255,255,.55)}
 .end .sub{max-width:40ch;opacity:.9;margin-top:18px}
@@ -245,17 +257,152 @@ h1,h2,h3,p,li,dd,summary,.lb,.cap{text-wrap:balance}
 .sticky.show{transform:none}.sticky .btn{height:46px;padding:0 10px;font-size:11px}
 .sticky .btn.o{color:var(--ink);border-color:var(--line)}
 @media(min-width:900px){.sticky{display:none}}
+
+/* ===== движение и детали ===== */
+.prog{position:fixed;inset:0 0 auto;height:2px;z-index:40;pointer-events:none}.prog i{display:block;height:100%;transform-origin:left;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#7FA3C8,#E9B48A)}
+.grid-l{position:fixed;inset:0;pointer-events:none;z-index:15;max-width:1280px;margin:0 auto;padding:0 var(--g);display:grid;grid-template-columns:repeat(2,1fr)}
+.grid-l i{border-left:1px solid rgba(130,140,152,.09)}.grid-l i:last-child{border-right:1px solid rgba(130,140,152,.09)}
+.grid-l i:nth-child(n+3){display:none}
+@media(min-width:900px){.grid-l{grid-template-columns:repeat(4,1fr)}.grid-l i:nth-child(n+3){display:block}}
+/* hero */
+.hero .ph.bg img{animation:kb 14s cubic-bezier(.2,.6,.2,1) both}@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.js .hh .ln>span{transform:translateY(105%);animation:up 1.1s cubic-bezier(.16,1,.3,1) forwards}
+.hh .ln:nth-child(1)>span{animation-delay:.25s}.hh .ln:nth-child(2)>span{animation-delay:.35s}.hh .ln:nth-child(3)>span{animation-delay:.45s}.hh .ln:nth-child(4)>span{animation-delay:.55s}
+@keyframes up{to{transform:none}}
+.js .hero .tags,.js .hero .sub,.js .hero .cta{opacity:0;animation:fi .9s ease forwards}.js .hero .tags{animation-delay:.1s}.js .hero .sub{animation-delay:.8s}.js .hero .cta{animation-delay:.95s}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* заголовки секций: маска построчно */
+.H .ln{display:block;overflow:hidden;padding-bottom:.05em}.H .ln>span{display:block}
+.js h2.H .ln>span{transform:translateY(105%);transition:transform 1.1s cubic-bezier(.16,1,.3,1) calc(var(--i)*110ms)}
+.js h2.H.in .ln>span{transform:none}
+/* появление */
+.js [data-rv]{opacity:0;transform:translateY(22px);transition:opacity .8s ease calc(var(--d,0)*90ms),transform .9s cubic-bezier(.16,1,.3,1) calc(var(--d,0)*90ms)}
+.js [data-rv].in{opacity:1;transform:none}
+/* ригель над секцией */
+.shead{position:relative}.js .shead::before{content:"";position:absolute;left:0;right:0;top:-28px;height:1px;background:currentColor;opacity:.14;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.js .shead.in::before{transform:none}
+/* кнопки */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:color .35s,border-color .35s}.btn:hover{opacity:1}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hv,var(--acc));transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.btn:hover::before,.btn:focus-visible::before{transform:none}
+.btn.w{--hv:var(--ink)}.btn.w:hover{color:#fff}
+.btn.o{--hv:#fff}.btn.o:hover{color:var(--ink)}
+.jk .btn.o:hover{color:var(--navy)}.sticky .btn.o{--hv:var(--ink)}.sticky .btn.o:hover{color:#fff}
+.btn:hover svg{animation:arr .55s cubic-bezier(.7,0,.2,1)}
+@keyframes arr{45%{transform:translateX(16px);opacity:0}55%{transform:translateX(-16px);opacity:0}to{transform:none;opacity:1}}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.faq summary:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hdr nav a{position:relative}.hdr nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}.hdr nav a:hover::after{transform:none;transform-origin:left}
+/* плитки */
+.tl p{font:400 14px/1.5 var(--ft);letter-spacing:0;text-transform:none}
+.tl{transition:background .4s}.tl:not(.tl-num):hover{background:#ECEEF0}
+.tl-noise{min-height:400px}.meter{display:flex;gap:3px;align-items:center;height:110px;margin-top:auto;padding-top:24px;color:var(--ink);--k:1}
+.meter i{flex:1;max-width:2px;height:100%;background:currentColor;transform:scaleY(calc(var(--h)*var(--k)));transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
+.meter.live i{animation:nz .9s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-1s)}
+@keyframes nz{to{transform:scaleY(calc(var(--h)*var(--k)*.3))}}
+.meter.quiet{--k:.16;color:var(--acc)}.meter:not(.on) i{animation-play-state:paused}
+.mlab{display:flex;justify-content:space-between;margin-top:10px;font:500 10.5px/1 var(--ft);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.mlab span:last-child{opacity:.3;transition:opacity .6s}.tl-noise.q .mlab span:first-child{opacity:.3}.tl-noise.q .mlab span:last-child{opacity:1;color:var(--acc)}
+.mlab span:first-child{transition:opacity .6s}
+.tl-draw{color:var(--ink);overflow:hidden}.sheet-d{width:62%;max-width:180px;margin:18px 0 0 auto;color:var(--mut)}
+.stamp{position:absolute;right:16px;top:16px;font:500 9.5px/1 var(--ft);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);padding:5px 7px}
+.dr{stroke-dasharray:var(--l,800);stroke-dashoffset:var(--l,800);transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)}
+.tl-draw.in .dr{stroke-dashoffset:0}.tl-draw .dr:nth-child(2){transition-delay:.3s}.tl-draw g>.dr:nth-child(n+3){transition-delay:.7s}
+.tl-num .lb{color:#7FA3C8}.tl-num b{margin-top:auto}.dim{display:block;position:relative;height:11px;margin-top:14px;width:100%;max-width:220px;border:solid #E9B48A;border-width:0 1px;transform:scaleX(.04);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.1,1) .2s}
+.dim::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:#E9B48A}.tl-num.in .dim{transform:none}
+.tl-num p{margin-top:14px;padding-top:0}
+/* разрез */
+.sect [data-s],.sect .co [data-c]{opacity:.08;transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.1,1)}
+.sect .box{transform:translateY(-16px)}
+.sect.s1 [data-s="1"],.sect.s2 [data-s="2"],.sect.s3 [data-s="3"],.sect.s4 [data-s="4"]{opacity:1;transform:none}
+.sect.s1 [data-c="1"],.sect.s2 [data-c="2"],.sect.s3 [data-c="3"],.sect.s4 [data-c="4"]{opacity:1}
+.sect.s2 [data-s="2"] .dr,.sect.s3 [data-s="3"] .dr,.sect.s4 [data-s="4"] .dr{stroke-dashoffset:0}
+.sect .z-warm{opacity:0;transition:opacity 1.2s}.sect.s3 .z-warm{opacity:1}
+.sect .alu{transition:stroke .8s}.sect.s3 .alu{stroke:#7FA3C8}
+.dev-st{position:relative}.dev-cap{display:flex;justify-content:space-between;margin-top:10px;font:500 10.5px/1 var(--ft);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.spec div{transition:opacity .5s}.js .spec div{opacity:.35}.js .spec div.on{opacity:1}
+.spec div.on dt{color:var(--acc)}
+@media(max-width:899px){.dev-d{position:sticky;top:60px;z-index:3;padding:14px 12px 10px}}
+@media(min-width:900px){.dev-d{position:sticky;top:100px}.spec div{padding:40px 0}}
+/* ЖК: бегущая строка */
+.marq-w{overflow:hidden;margin:-24px 0 48px;border-block:1px solid #2A3A52;padding:18px 0}
+.marq{display:flex;width:max-content;gap:28px;animation:mq 90s linear infinite;font:300 clamp(40px,8vw,104px)/1 var(--fh);text-transform:uppercase;white-space:nowrap}
+.marq b{font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);transition:color .4s}.marq i{font-style:normal;color:#5E6D82}
+.marq b.hit{color:#fff;-webkit-text-stroke-color:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}.marq-w:hover .marq{animation-play-state:paused}
+.jk-list li{transition:padding .3s,color .3s;cursor:default}.jk-list li:hover{padding-left:8px;color:#fff}
+.jk .btn.o{color:#fff;border-color:rgba(255,255,255,.5);justify-self:start;align-self:flex-start}
+.jk-g{align-items:start}
+/* одометр */
+.jk-big b.odo{display:flex}.jk-big b.odo>span{display:flex;font:inherit;color:inherit;margin:0;max-width:none;letter-spacing:inherit;text-transform:none}.odo{display:inline-flex;overflow:hidden;height:.9em;line-height:.9;vertical-align:top}
+.odo>span{display:flex;flex-direction:column;transition:transform 1.8s cubic-bezier(.2,.8,.1,1) calc(var(--i)*140ms)}
+.odo>span>em{font-style:normal;display:block;height:.9em}
+/* порядок */
+.proc li{transition:opacity .5s}.js .proc li{opacity:.45}.js .proc li.on{opacity:1}
+.proc .n{transition:color .4s}.proc li.on .n{color:var(--acc)}
+.bar i{background:var(--line);position:relative;overflow:hidden}.bar i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+.bar i.pay::after{background:var(--acc)}.bar i.on::after{transform:none}
+.bar i:nth-child(1),.bar i:nth-child(5){background:var(--line)}
+.legend{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--mut)}.legend i{width:16px;height:5px;background:var(--acc)}
+.tot{flex-wrap:wrap}
+/* видео */
+.vid .pl{border-radius:0;transition:background .3s}.vid:hover .pl{background:rgba(255,255,255,.18)}
+.vid img{transition:transform 1.2s cubic-bezier(.2,.7,.1,1),filter .6s}.vid:hover img{transform:scale(1.05);filter:saturate(1)}
+/* вопросы */
+.faq-g{display:block}.faq-g>.H{margin-bottom:32px}
+@media(min-width:900px){.faq-g>.H{margin-bottom:56px}.faq{max-width:900px}}
+.faq details[open] .a{animation:fi .45s ease}
+.faq summary{transition:padding .3s}.faq summary:hover{padding-left:6px}
+.faq summary i::before,.faq summary i::after{transition:transform .3s}.faq details[open] summary i{transform:rotate(180deg)}.faq summary i{transition:transform .35s}
+/* финал */
+.end .ph.bg img{transform:scale(1.35);transform-origin:80% 30%}
+.ftr .t{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s}.ftr .t:hover{background-size:100% 1px}
+
+/* ===== UX-правки */
+html{scroll-padding-top:76px}
+.H .g{color:#7A7F87}.jk .H .g{color:#7A8AA0}.end .H .g{color:rgba(255,255,255,.62)}.hero .t2{color:rgba(255,255,255,.62)}
+@media(min-width:900px){.shead{grid-template-columns:1fr;gap:24px;align-items:start}.shead .lead{max-width:52ch}}
+.jk-list li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}.jk-list li span{text-align:left}
+@media(min-width:900px){.proc .d{grid-column:2;grid-row:auto;margin-top:10px}}
+.tot{flex-direction:column;align-items:flex-start}.tot .r{max-width:none}
+.hero :focus-visible,.jk :focus-visible,.end :focus-visible,.ftr :focus-visible{outline-color:#fff}
+.field input,.q input[type=text]{background:#fff;border-color:#C4C8CD}.opt span{border-color:#C4C8CD;height:44px}
+.drop:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:899px){body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}}
+.sticky{visibility:hidden;transition:transform .3s,visibility 0s .3s}.sticky.show{visibility:visible;transition:transform .3s}
+.ic,.sh-x{width:44px;height:44px}.ftr .chip,.alt .chip{height:44px;padding:0 16px}.ftr .bot a{padding:12px 0}
+.ftr .bot{color:#8A9098}
+.lb{font-size:12px}.tot .k,.tot .r,.jk-big span{font-size:12px}.jk-big span{max-width:32ch}
+.sheet{overscroll-behavior:contain}
+.err:empty{display:none}
+.sect{font-size:14px}
+@media(min-width:600px) and (max-width:899px){.vids{grid-auto-columns:40%}.jk-list{columns:2;column-gap:32px;border-top:0}.jk-list li{break-inside:avoid}}
+#video{padding-top:24px}
+/* мобильное меню */
+.burger{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.45);border-radius:var(--r);color:#fff}
+.hdr.s .burger{border-color:var(--line);color:var(--ink)}.burger i,.burger i::before,.burger i::after{display:block;width:16px;height:1px;background:currentColor;position:relative;transition:transform .3s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0}.burger i::before{top:-5px}.burger i::after{top:5px}
+.menu-open .burger i{background:transparent}.menu-open .burger i::before{transform:translateY(5px) rotate(45deg)}.menu-open .burger i::after{transform:translateY(-5px) rotate(-45deg)}
+.mnav{position:fixed;inset:60px 0 0;z-index:19;background:var(--navy);color:#fff;padding:24px var(--g);display:flex;flex-direction:column;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.menu-open .mnav{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .3s}
+.menu-open .hdr{background:var(--navy);border-color:#2A3A52}.menu-open .hdr .logo,.menu-open .hdr .burger,.menu-open .hdr .ic{color:#fff;border-color:rgba(255,255,255,.45)}
+.mnav a{font:300 30px/1.1 var(--fh);text-transform:uppercase;text-decoration:none;padding:14px 0;border-bottom:1px solid #2A3A52;display:flex;gap:14px;align-items:baseline}
+.mnav a small{font:500 11px/1 var(--ft);color:#7FA3C8;letter-spacing:.08em}
+.mnav .btn{margin-top:auto;margin-bottom:12px}
+@media(min-width:900px){.burger,.mnav{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
+ .js [data-rv],.js .proc li,.js .spec div{opacity:1;transform:none}.js h2.H .ln>span,.js .hh .ln>span{transform:none}.js .hero .tags,.js .hero .sub,.js .hero .cta{opacity:1}.dr{stroke-dashoffset:0}}
 '''
 
 head = f'''<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Утепление и шумоизоляция панорамного остекления — Термобокс</title>
-<meta name="description" content="Утепляем и заглушаем панорамное остекление изнутри: термокороба на стойки, шумозащитное стекло. Смета за 30 минут по фото.">
+<meta name="description" content="Утепляем и шумоизолируем панорамное остекление изнутри: термокороба на стойки, шумозащитное стекло 6 мм. Смета по фото за 30 минут.">
 <meta name="theme-color" content="#111316">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Zen+Maru+Gothic:wght@300;400;500&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body>
+<style>{CSS}</style><script>document.documentElement.classList.add("js")</script></head><body><div class="grid-l" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="arr" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
@@ -264,79 +411,78 @@ head = f'''<!doctype html>
 </defs></svg>
 '''
 
-hdr = f'''<header class="hdr" id="hdr"><div class="wrap">
+hdr = f'''<div class="prog" aria-hidden="true"><i></i></div><header class="hdr" id="hdr"><div class="wrap">
 <a class="logo" href="#top">Термобокс</a>
-<nav aria-label="Разделы"><a href="#what">Что делаем</a><a href="#jk">ЖК</a><a href="#dev">Устройство</a><a href="#video">Объекты</a><a href="#proc">Порядок</a><a href="#faq">Вопросы</a></nav>
+<nav aria-label="Разделы"><a href="#what">Что делаем</a><a href="#dev">Устройство</a><a href="#video">Видео</a><a href="#jk">ЖК</a><a href="#proc">Порядок</a><a href="#faq">Вопросы</a></nav>
 <div class="hr"><a class="htel" href="tel:{TEL}">{TEL_H}</a><a class="ic" href="tel:{TEL}" aria-label="Позвонить: {TEL_H}"><svg><use href="#tel"/></svg></a>
-<button class="btn w" type="button" data-open>Смета за&nbsp;30&nbsp;мин</button></div>
-</div></header>'''
+<button class="btn w" type="button" data-open>Смета по&nbsp;фото за&nbsp;30&nbsp;мин</button><button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><i></i></button></div>
+</div></header>
+<nav class="mnav" id="mnav" aria-label="Разделы"><a href="#what"><small>01</small>Что делаем</a><a href="#dev"><small>02</small>Устройство</a><a href="#video"><small>03</small>Видео</a><a href="#jk"><small>04</small>ЖК</a><a href="#proc"><small>05</small>Порядок</a><a href="#faq"><small>06</small>Вопросы</a><button class="btn w" type="button" data-open>Смета по&nbsp;фото за&nbsp;30&nbsp;мин</button></nav>'''
 
 hero = f'''<section class="hero" id="top" aria-labelledby="h1">
 <div class="ph bg"><picture><source media="(max-width:700px)" srcset="hero-city-m.webp"><img src="hero-city.webp" width="1672" height="941" alt="Вечерний город: жилые башни с панорамным остеклением" fetchpriority="high"></picture></div>
 <div class="wrap hero-in">
- <h1 id="h1" class="vh">Утепление и шумоизоляция панорамного остекления</h1>
- <p class="H t1" aria-hidden="true">Утепление и&nbsp;шумоизоляция</p>
- <p class="note">Для квартир и&nbsp;коммерческих помещений в&nbsp;домах со&nbsp;стоечно‑ригельным остеклением.</p>
- <p class="H t2" aria-hidden="true">панорамного остекления</p>
- <div class="tags"><span>Без замены остекления</span><span>Без альпинистов</span></div>
- <p class="sub">{NB("Утеплим алюминиевое панорамное остекление изнутри — в квартире или коммерческом помещении. Короба подберём под интерьер: 800 цветов RAL и 200 вариантов ламинации.")}</p>
- <div class="cta"><button class="btn w" type="button" data-open id="heroCta">Смета за&nbsp;30&nbsp;мин <svg aria-hidden="true"><use href="#arr"/></svg></button>
- <a class="btn o" href="tel:{TEL}">Консультация</a></div>
+ <div class="tags"><span>Окна не&nbsp;меняем</span><span>Монтаж 1–3&nbsp;дня</span><span>Замер бесплатно</span><span>Москва и&nbsp;область</span></div>
+ <h1 class="H hh" id="h1"><span class="ln"><span>Утепление</span></span><span class="ln"><span>и&nbsp;шумоизоляция</span></span><span class="ln t2"><span>панорамного</span></span><span class="ln t2"><span>остекления</span></span></h1>
+ <p class="sub">{NB("Закрываем холодные алюминиевые стойки термокоробами и вклеиваем шумозащитное стекло изнутри — в квартире или коммерческом помещении.")}</p>
+ <div class="cta"><button class="btn w" type="button" data-open id="heroCta">Смета по&nbsp;фото за&nbsp;30&nbsp;мин <svg aria-hidden="true"><use href="#arr"/></svg></button>
+ <a class="btn o" href="tel:{TEL}">Позвонить</a></div>
 </div></section>'''
 
 what = f'''<section class="sec" id="what" aria-labelledby="what-h"><div class="wrap">
-<div class="shead"><h2 class="H split" id="what-h"><span>Что меняется</span><span class="r g">в&nbsp;квартире</span></h2>
-<p class="lead">Стекло и&nbsp;рамы остаются на&nbsp;месте. Меняем то, что пропускает холод и&nbsp;шум: стойки, примыкания и&nbsp;глухие поля.</p></div>
+<div class="shead"><h2 class="H split" id="what-h"><span>Что меняется</span><span class="r g">у&nbsp;окна</span></h2>
+<p class="lead">Стекло и&nbsp;рамы остаются на&nbsp;месте. Закрываем то, что пропускает холод и&nbsp;шум: стойки, периметр рамы и&nbsp;глухие поля.</p></div>
 <div class="tiles">{''.join(tile(t) for t in tiles)}</div>
 </div></section>'''
 
-jk = f'''<section class="sec jk" id="jk" aria-labelledby="jk-h"><div class="wrap">
-<div class="shead"><h2 class="H split" id="jk-h"><span>Работаем</span><span class="r g">в&nbsp;ЖК Москвы</span></h2>
+MQ=''.join(f'<b>{n}</b><i>·</i>' for n in JK)
+jk = f'''<section class="sec jk" id="jk" aria-labelledby="jk-h"><div class="marq-w" aria-hidden="true"><div class="marq">{MQ}{MQ}</div></div><div class="wrap">
+<div class="shead"><h2 class="H split" id="jk-h"><span class="js-jkn2">28&nbsp;ЖК Москвы</span><span class="r g">окна уже знаем</span></h2>
 <p class="lead">Знаем устройство окон в&nbsp;этих домах: размеры стоек, ригелей и&nbsp;глухих полей. Поэтому смету считаем по&nbsp;фото.</p></div>
 <div class="jk-g">
  <div><ul class="jk-list" id="jk-list"></ul></div>
  <div class="jk-side">
-  <div class="jk-big"><b class="js-jkn">28</b><span>жилых комплексов, где мы считали и&nbsp;монтировали короба</span></div>
-  <button class="btn w show-all" type="button">Все ЖК <svg aria-hidden="true"><use href="#arr"/></svg></button>
+  <div class="jk-big"><b class="js-jkn" data-odo>28</b><span>жилых комплексов, где мы считали и&nbsp;монтировали короба</span></div>
+  <button class="btn o show-all" type="button">Все ЖК <svg aria-hidden="true"><use href="#arr"/></svg></button>
   <p class="lead" style="font-size:13px">Вашего ЖК нет в&nbsp;списке&nbsp;— пришлите фото, посчитаем так&nbsp;же.</p>
  </div>
 </div></div></section>'''
 
 dev = f'''<section class="sec" id="dev" aria-labelledby="dev-h"><div class="wrap">
-<div class="shead"><h2 class="H split" id="dev-h"><span>Термокороб</span><span class="r g">в&nbsp;разрезе</span></h2>
-<p class="lead">Короб надевается на&nbsp;стойку изнутри. Тёплый воздух комнаты больше не&nbsp;касается холодного алюминия.</p></div>
+<div class="shead"><h2 class="H split" id="dev-h"><span>4 слоя</span><span class="r g">на&nbsp;каждой стойке</span></h2>
+<p class="lead">Короб надеваем на&nbsp;стойку изнутри. Со&nbsp;стороны комнаты&nbsp;— ПВХ, а&nbsp;не&nbsp;холодный алюминий: у&nbsp;окна не&nbsp;тянет холодом.</p></div>
 <div class="dev">
- <div class="dev-d">{SECTION}</div>
+ <div class="dev-d"><div class="dev-st">{SECTION}<p class="dev-cap" aria-hidden="true"><span>вид сверху</span><span class="js-st">шаг 1 / 4</span></p></div></div>
  <dl class="spec">
-  <div><dt>[1]</dt><dd><b>Стойка остекления</b><span>Алюминиевый профиль не&nbsp;сверлим и&nbsp;не&nbsp;меняем.</span></dd></div>
-  <div><dt>[2]</dt><dd><b>Шумоизоляция</b><span>Обклеиваем стойку перед монтажом короба: профиль меньше передаёт звук с&nbsp;улицы.</span></dd></div>
-  <div><dt>[3]</dt><dd><b>Короб из&nbsp;ПВХ‑сэндвича 10&nbsp;мм</b><span>На&nbsp;стойки&nbsp;— П‑образный 120×70×120, по&nbsp;периметру&nbsp;— Г‑образный 120×50.</span></dd></div>
-  <div><dt>[4]</dt><dd><b>Шумозащитное стекло 6&nbsp;мм</b><span>Вклеиваем изнутри в&nbsp;глухие поля. Между стёклами остаётся воздушный слой.</span></dd></div>
+  <div data-n="1"><dt>[1]</dt><dd><b>Стойка остекления</b><span>Алюминиевый профиль не&nbsp;сверлим и&nbsp;не&nbsp;меняем.</span></dd></div>
+  <div data-n="2"><dt>[2]</dt><dd><b>Шумоизоляция</b><span>Обклеиваем стойку перед монтажом короба: профиль меньше передаёт звук с&nbsp;улицы.</span></dd></div>
+  <div data-n="3"><dt>[3]</dt><dd><b>Короб из&nbsp;ПВХ‑сэндвича 10&nbsp;мм</b><span>На&nbsp;стойки&nbsp;— П‑образный 120×70×120, по&nbsp;периметру&nbsp;— Г‑образный 120×50.</span></dd></div>
+  <div data-n="4"><dt>[4]</dt><dd><b>Шумозащитное стекло 6&nbsp;мм</b><span>Вклеиваем изнутри в&nbsp;глухие поля. Родное стекло, воздушная камера и&nbsp;второе стекло вместе гасят уличный шум.</span></dd></div>
  </dl>
 </div></div></section>'''
 
-video = f'''<section class="sec" id="video" aria-labelledby="vid-h" style="padding-top:0"><div class="wrap">
-<div class="shead"><h2 class="H split" id="vid-h"><span>Объекты</span><span class="r g">до&nbsp;и&nbsp;после</span></h2>
-<p class="lead">Короткие видео с&nbsp;наших монтажей.</p></div>
+video = f'''<section class="sec" id="video" aria-labelledby="vid-h"><div class="wrap">
+<div class="shead"><h2 class="H split" id="vid-h"><span>Монтаж</span><span class="r g">на&nbsp;видео</span></h2>
+<p class="lead">Снимали на&nbsp;своих объектах: от&nbsp;голой стойки до&nbsp;готового короба.</p></div>
 <div class="vids">{''.join(f'<button class="vid" type="button" aria-label="Видео: {b}"><img src="../mvp5/img/{i}" alt="" loading="eager"><span class="pl"></span><span class="cap"><b>{b}</b><span>{c}</span></span></button>' for i,b,c in vids)}</div>
 </div></section>'''
 
 proc = f'''<section class="sec" id="proc" aria-labelledby="proc-h" style="background:var(--bg2)"><div class="wrap">
-<div class="shead"><h2 class="H" id="proc-h">Порядок<br><span class="g">шаг за&nbsp;шагом</span></h2></div>
+<div class="shead"><h2 class="H" id="proc-h">6 шагов<br><span class="g">от&nbsp;фото до&nbsp;акта</span></h2></div>
 <ol class="proc">{''.join(f'<li><span class="n">[0{k}]</span><h3>{h}</h3><p>{p}</p><span class="chip d">{d}</span></li>' for k,(h,p,d) in enumerate(steps,1))}</ol>
-<div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="tot"><div><span class="k">От&nbsp;фото до&nbsp;сметы</span><b>30<small>минут</small></b></div><p class="r">Монтаж 1–3&nbsp;дня · изнутри квартиры</p></div>
+<div class="bar" aria-hidden="true"><i></i><i></i><i class="pay"></i><i></i><i></i><i class="pay"></i></div><p class="legend"><i></i>Оплата: 70&nbsp;% после договора, 30&nbsp;% после акта</p>
+<div class="tot"><div><span class="k">От&nbsp;фото до&nbsp;сметы</span><b><span data-odo>30</span><small>минут</small></b></div><p class="r">Монтаж 1–3&nbsp;дня · изнутри помещения</p></div>
 </div></section>'''
 
 faqs = f'''<section class="sec" id="faq" aria-labelledby="faq-h"><div class="wrap faq-g">
-<h2 class="H" id="faq-h">Частые<br><span class="g">вопросы</span></h2>
+<h2 class="H" id="faq-h">Что спрашивают<br><span class="g">перед замером</span></h2>
 <div class="faq">{''.join(f'<details><summary>{q}<i></i></summary><div class="a"><p>{a}</p></div></details>' for q,a in faq)}</div>
 </div></section>'''
 
 end = f'''<section class="end" aria-labelledby="end-h"><div class="ph bg end-bg"><img src="hero-city.webp" width="1672" height="941" alt="" loading="lazy"></div>
-<div class="wrap"><div><h2 class="H" id="end-h">Пришлите фото<br><span class="g">окна</span></h2>
-<p class="sub">Посчитаем смету за&nbsp;30&nbsp;минут и&nbsp;пришлём в&nbsp;мессенджер. Замер&nbsp;— бесплатно.</p></div>
-<div class="cta" style="justify-content:start"><button class="btn w" type="button" data-open>Смета за&nbsp;30&nbsp;мин <svg aria-hidden="true"><use href="#arr"/></svg></button><a class="btn o" href="tel:{TEL}">Консультация</a></div>
+<div class="wrap"><div><h2 class="H" id="end-h">Пришлите фото<br><span class="g">получите смету</span></h2>
+<p class="sub">Посчитаем смету за&nbsp;30&nbsp;минут с&nbsp;9:00 до&nbsp;21:00 и&nbsp;пришлём в&nbsp;мессенджер. Замер бесплатный, предоплата&nbsp;— только после договора.</p></div>
+<div class="cta" style="justify-content:start"><button class="btn w" type="button" data-open>Смета по&nbsp;фото за&nbsp;30&nbsp;мин <svg aria-hidden="true"><use href="#arr"/></svg></button><a class="btn o" href="tel:{TEL}">Позвонить</a></div>
 </div></section>
 <footer class="ftr"><div class="wrap ftr-g">
 <div><a class="t" href="tel:{TEL}">{TEL_H}</a><p>Ежедневно с&nbsp;9:00 до&nbsp;21:00. Москва и&nbsp;область.</p></div>
@@ -347,10 +493,73 @@ end = f'''<section class="end" aria-labelledby="end-h"><div class="ph bg end-bg"
 src5 = (pathlib.Path(__file__).parent.parent/'mvp5'/'index.html').read_text()
 a = src5.index('<div class="sheet" id="sheet"'); b = src5.index('<div class="sticky"')
 sheet = src5[a:b].replace('<span class="logo">Termobox</span>','<span class="logo">Термобокс</span>')
-sticky = f'<div class="sticky" id="sticky"><a class="btn o" href="tel:{TEL}">Консультация</a><button class="btn" type="button" data-open>Смета за&nbsp;30&nbsp;мин</button></div>'
+sticky = f'<div class="sticky" id="sticky"><a class="btn o" href="tel:{TEL}">Позвонить</a><button class="btn" type="button" data-open>Смета по&nbsp;фото за&nbsp;30&nbsp;мин</button></div>'
 js = re.findall(r'<script>(.*?)</script>', src5, flags=re.S)[-1]
 js = re.sub(r'// индикатор разделов.*?dots\.forEach\(d=>io\.observe\(document\.getElementById\(d\.dataset\.s\)\)\);\n', '', js, flags=re.S)
 js = js.replace("const LIM=12","const LIM=10").replace("sa.textContent=`Все ${JK.length} ЖК`;","sa.firstChild.textContent=`Все ${JK.length} ЖК `;")
 js = js.replace("sa.addEventListener('click',()=>{jl.classList.add('all');sa.remove()});","sa.addEventListener('click',()=>{jl.classList.add('all');sa.remove()});\nconst hd=$('#hdr');const sc=()=>hd.classList.toggle('s',scrollY>40);addEventListener('scroll',sc,{passive:true});sc();")
-html = head + hdr + '<main>' + hero + what + jk + dev + video + proc + faqs + end + '</main>' + sheet + sticky + '<script>' + js + '</script></body></html>'
+
+js = js.replace("const open=e=>{if(e)e.preventDefault();last=document.activeElement;sh.hidden=false;document.body.classList.add('lock');setTimeout(()=>$('input[name=name]',sh).focus(),50)};",
+ "const bg=()=>[$('main'),$('#sticky'),$('#hdr'),$('#mnav')].filter(Boolean);let sy=0;\nconst open=e=>{if(e)e.preventDefault();document.documentElement.classList.remove('menu-open');last=document.activeElement;sh.hidden=false;bg().forEach(x=>x.inert=true);sy=scrollY;document.body.classList.add('lock');document.body.style.cssText=`position:fixed;top:${-sy}px;left:0;right:0`;if(done&&!done.hidden){done.hidden=true;s1.hidden=false;$('.sh-s',sh).hidden=false;$('.js-step1',sh).reset()}setTimeout(()=>$('input[name=name]',sh).focus(),50)};")
+js = js.replace("const close=()=>{sh.hidden=true;document.body.classList.remove('lock');if(last)last.focus()};",
+ "const close=()=>{sh.hidden=true;bg().forEach(x=>x.inert=false);document.body.classList.remove('lock');document.body.style.cssText='';scrollTo(0,sy);if(last)last.focus({preventScroll:true})};")
+js = js.replace("const card=$('#card'), s1=$('.step1',card), s2=$('.step2',card), done=$('.done',card);","")
+js = js.replace("const sh=$('#sheet'); let last=null;","const sh=$('#sheet'); let last=null;const card=$('#card'), s1=$('.step1',card), s2=$('.step2',card), done=$('.done',card);")
+js = js.replace("s1.hidden=true; s2.hidden=false; $('input[name=jk]',s2).focus({preventScroll:true}); b.disabled=false;",
+ "s1.hidden=true; $('.sh-s',sh).hidden=true; s2.hidden=false; const h3=$('h3',s2); h3.tabIndex=-1; h3.focus({preventScroll:true}); b.disabled=false;")
+js = js.replace("n.classList.toggle('bad',!ok1); t.classList.toggle('bad',!ok2);","n.classList.toggle('bad',!ok1); t.classList.toggle('bad',!ok2); n.setAttribute('aria-invalid',!ok1); t.setAttribute('aria-invalid',!ok2);")
+js = js.replace("sa.addEventListener('click',()=>{jl.classList.add('all');sa.remove()});","sa.addEventListener('click',()=>{jl.classList.add('all');const f=jl.children[LIM];sa.remove();if(f){f.tabIndex=-1;f.focus()}});")
+js += r"""
+(()=>{const b=document.querySelector('.burger'),R=document.documentElement;if(!b)return;const t=v=>{R.classList.toggle('menu-open',v);b.setAttribute('aria-expanded',v);document.getElementById('hdr').classList.toggle('s',v||scrollY>40)};
+b.addEventListener('click',()=>t(!R.classList.contains('menu-open')));document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>t(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')t(false)})})();
+"""
+sheet = sheet.replace('<p class="err" aria-live="polite"></p>','<p class="err" id="e1" role="alert"></p>').replace('placeholder="Имя" required>','placeholder="Имя" required aria-describedby="e1">').replace('placeholder="Телефон" required>','placeholder="Телефон" required aria-describedby="e1">')
+sheet = sheet.replace('<div class="q"><p>Какой ЖК</p><input type="text" name="jk"','<div class="q"><p><label for="jk">Какой ЖК</label></p><input type="text" id="jk" name="jk"')
+sheet = sheet.replace('Смета за&nbsp;30&nbsp;минут</h2>','Смета по&nbsp;фото за&nbsp;30&nbsp;минут</h2>').replace('Без выезда на&nbsp;объект. Оставьте имя и&nbsp;телефон&nbsp;— пришлём смету в&nbsp;мессенджер.','Без выезда на&nbsp;объект. Оставьте имя и&nbsp;телефон, на&nbsp;следующем шаге прикрепите фото окна. Смету пришлём в&nbsp;мессенджер за&nbsp;30&nbsp;минут, с&nbsp;9:00 до&nbsp;21:00.')
+
+JS_ADD = r'''
+// ===== движение
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const D=document;
+// заголовки секций построчно
+D.querySelectorAll('h2.H').forEach(h=>{let parts=h.innerHTML.split(/<br\s*\/?>/i);if(parts.length<2)parts=[...h.children].map(c=>c.outerHTML);
+ h.innerHTML=parts.map((s,i)=>`<span class="ln" style="--i:${i}"><span>${s}</span></span>`).join('')});
+// что появляется
+const rv=[...D.querySelectorAll('.tl,.vid,.faq details,.jk-side,.jk-list,.shead .lead,.end .sub,.end .cta,.tot,.legend')];
+D.querySelectorAll('.tiles .tl,.vids .vid,.faq details').forEach((e,i,a)=>{e.style.setProperty('--d',[...e.parentNode.children].indexOf(e)%4)});
+rv.forEach(e=>e.setAttribute('data-rv',''));
+D.querySelectorAll('.dr').forEach(p=>{try{p.style.setProperty('--l',Math.ceil(p.getTotalLength())+2)}catch(e){}});
+const odo=el=>{const v=el.textContent.trim();el.setAttribute('aria-label',v);el.textContent='';el.classList.add('odo');
+ [...v].forEach((c,i)=>{const s=D.createElement('span');s.style.setProperty('--i',i);s.setAttribute('aria-hidden','true');
+ s.innerHTML=/\d/.test(c)?[...Array(10).keys()].map(n=>`<em>${n}</em>`).join(''):`<em>${c}</em>`;s.dataset.v=c;el.append(s)})};
+D.querySelectorAll('[data-odo]').forEach(odo);
+const runOdo=el=>el.querySelectorAll('.odo>span').forEach(s=>{if(/\d/.test(s.dataset.v))s.style.transform=`translateY(-${s.dataset.v*0.9}em)`});
+const tgt=[...D.querySelectorAll('h2.H,.shead,[data-rv],.tl,.jk-big,.tot')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
+ t.querySelectorAll&&t.querySelectorAll('.odo').forEach(runOdo);
+ if(t.classList.contains('tl-noise'))noise(t)}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});
+// шумомер
+function noise(t){const m=t.querySelector('.meter');m.classList.add('on');if(RM){m.classList.add('quiet');t.classList.add('q');return}
+ m.classList.add('live');setTimeout(()=>{m.classList.add('quiet');t.classList.add('q')},1800);
+ new IntersectionObserver(([e])=>m.classList.toggle('on',e.isIntersecting)).observe(m)}
+// разрез по шагам
+const sv=D.querySelector('.sect'),it=[...D.querySelectorAll('.spec [data-n]')],st=D.querySelector('.js-st');
+const setS=n=>{for(let i=1;i<=4;i++)sv.classList.toggle('s'+i,i<=n);it.forEach(x=>x.classList.toggle('on',+x.dataset.n<=n&&+x.dataset.n>=n));if(st)st.textContent=`шаг ${n} / 4`};
+setS(1);
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setS(+e.target.dataset.n)}),{rootMargin:'-45% 0px -45% 0px'});
+it.forEach(x=>io2.observe(x));
+// порядок работ
+const li=[...D.querySelectorAll('.proc li')],bi=[...D.querySelectorAll('.bar i')];
+const io3=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const k=li.indexOf(e.target);li.forEach((x,i)=>x.classList.toggle('on',i<=k));bi.forEach((x,i)=>x.classList.toggle('on',i<=k))}),{rootMargin:'-40% 0px -50% 0px'});
+li.forEach(x=>io3.observe(x));
+// ЖК: подсветка в строке
+const mb=[...D.querySelectorAll('.marq b')];D.getElementById('jk-list').addEventListener('mouseover',e=>{const l=e.target.closest('li');if(!l)return;const n=l.firstChild.textContent.trim();mb.forEach(b=>b.classList.toggle('hit',b.textContent===n))});
+// прогресс
+const pr=D.querySelector('.prog i');let raf;const upd=()=>{raf=0;pr.style.setProperty('--p',scrollY/Math.max(1,D.documentElement.scrollHeight-innerHeight))};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd();
+if(RM||!('IntersectionObserver' in window)){tgt.forEach(t=>t.classList.add('in'));D.querySelectorAll('.odo').forEach(runOdo);D.querySelectorAll('.tl-noise').forEach(noise);setS(4);li.forEach(x=>x.classList.add('on'));bi.forEach(x=>x.classList.add('on'));return}
+tgt.forEach(t=>io.observe(t));
+})();
+'''
+html = head + hdr + '<main>' + hero + what + dev + video + jk + proc + faqs + end + '</main>' + sheet + sticky + '<script>' + js + JS_ADD + '</script></body></html>'
 OUT.write_text(html); print(len(html))
